@@ -1331,7 +1331,8 @@ function atualizarSubTopo(){
  const a=acesso();
  const sync=AUTH.sync==="syncing"?" · sincronizando…"
   :AUTH.dirty?" · alterações neste aparelho":"";
- el.textContent=(a.tipo==="dono"?"dono · grátis para sempre"
+ el.textContent=(a.tipo==="dono"?"conta do dono · grátis pra sempre"
+  :ehDono(AUTH.email)&&!AUTH.emailVerified?"confirme o e-mail · grátis pra sempre"
   :a.tipo==="pago"?"plano ativo · "+a.dias+(a.dias===1?" dia":" dias")
   :a.tipo==="teste"?"teste grátis · "+a.dias+(a.dias===1?" dia":" dias")
   :"acesso pausado")+sync;
@@ -2191,7 +2192,8 @@ async function enviarTrocaSenha(e){
 /* ===== Conta / admin ===== */
 function abrirConta(){
  const a=acesso();
- const rotulo=a.tipo==="dono"?"Dono · grátis para sempre"
+ const rotulo=a.tipo==="dono"?"Conta do dono · grátis pra sempre"
+  :ehDono(AUTH.email)&&!AUTH.emailVerified?"Conta do dono · confirme o e-mail para liberar grátis pra sempre"
   :a.tipo==="pago"?"Plano ativo · faltam "+a.dias+(a.dias===1?" dia":" dias")
   :"Teste grátis · faltam "+a.dias+(a.dias===1?" dia":" dias")+
     (a.pagoAte?" · pago até "+fmtData(a.pagoAte):"");
