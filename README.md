@@ -1,4 +1,4 @@
-# Salvar Posts
+# Salve Isso
 
 Guarde posts e links de qualquer rede social ou site em pastas, com capa e
 título automáticos quando a rede libera — site e app Android com a mesma conta.
