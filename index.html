@@ -27,7 +27,7 @@
  --papel:#f6f1e7;--superficie:#fffdf8;--tinta:#16130e;--tinta2:#5c5546;
  --linha:#16130e;--sombra-cor:#16130e;--veu:rgba(22,19,14,.45);
  --amarelo:#ffd23f;--roxo:#9b7ede;--limao:#7bd88a;--teal:#2ec4b6;
- --rosa-pastel:#f9d5d3;--coral:#ff6b5e;--coral-tinta:#16130e;
+ --coral:#ff6b5e;--coral-tinta:#16130e;
  --menta:#bfe8d2;--ceu:#c3ddf2;--lilas:#ddd0f5;--pessego:#f8d9ae;
  --campo:#ffffff;--chip:#fffdf8;--erro:#b3261e;--ok:#146c43;
 }
@@ -35,7 +35,7 @@ html[data-tema="escuro"]{
  --papel:#171512;--superficie:#23201b;--tinta:#f2ead9;--tinta2:#bdb09a;
  --linha:#e8ddc8;--sombra-cor:#000;--veu:rgba(0,0,0,.6);
  --amarelo:#d9b23c;--roxo:#8f7cc4;--limao:#79b06a;--teal:#35a99b;
- --rosa-pastel:#3d2c2c;--coral:#e07856;--coral-tinta:#16130e;
+ --coral:#e07856;--coral-tinta:#16130e;
  --menta:#27453a;--ceu:#2a3d52;--lilas:#3a3355;--pessego:#4a3a26;
  --campo:#171512;--chip:#23201b;--erro:#ff9d94;--ok:#7fd6a8;
 }
@@ -46,13 +46,14 @@ body{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
 input,textarea,select,[contenteditable]{user-select:text;-webkit-user-select:text;
  -webkit-touch-callout:default}
 img{-webkit-user-drag:none;user-select:none}
+html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:var(--papel);color:var(--tinta);
  font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
  padding:calc(16px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select,textarea{font:inherit;color:var(--tinta)}
 [hidden]{display:none!important}
-.wrap{max-width:980px;margin:0 auto;position:relative}
+.wrap{max-width:980px;margin:0 auto;position:relative;min-width:0}
 /* confetes discretos de fundo */
 .wrap::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
  background:
@@ -107,12 +108,9 @@ html[data-tema="escuro"] .contagem .sublinhado{color:#16130e}
 .faixas i:nth-child(4){background:var(--teal)}
 /* ===== painel salvar (compacto e animado) ===== */
 .salvar-painel{position:relative;background:var(--superficie);border:2.5px solid var(--linha);
- border-radius:18px;box-shadow:5px 5px 0 var(--sombra-cor);padding:10px;margin-top:16px;
+ border-radius:18px;box-shadow:5px 5px 0 var(--sombra-cor);padding:20px 12px 12px;margin-top:18px;min-width:0;max-width:100%;overflow:visible
  animation:entraPainel .45s cubic-bezier(.2,1.4,.4,1) both;
  transition:transform .2s,box-shadow .2s}
-.salvar-painel::before{content:"";position:absolute;inset:0;background:var(--rosa-pastel);
- border:2px solid var(--linha);border-radius:22px;z-index:-1;animation:painelRespira 3.6s ease-in-out infinite alternate}
-@keyframes painelRespira{from{transform:translate(7px,7px)}to{transform:translate(11px,11px)}}
 .salvar-painel:focus-within{transform:translate(-1.5px,-1.5px);box-shadow:7px 7px 0 var(--sombra-cor)}
 .salvar-painel.colou{animation:reageColar .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes entraPainel{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
@@ -120,9 +118,9 @@ html[data-tema="escuro"] .contagem .sublinhado{color:#16130e}
 .aba-num{position:absolute;top:-11px;left:14px;background:var(--amarelo);color:#1c1a15;
  border:2px solid var(--linha);border-radius:7px;font-size:11px;font-weight:900;
  padding:1px 8px;transform:rotate(-2deg)}
-.salvar-titulo{font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;font-size:16px;font-weight:900;letter-spacing:.01em;text-transform:uppercase;color:var(--tinta);margin:0}
-.salvar-redes{font-size:12px;font-weight:500;color:var(--tinta2);line-height:1.4;margin:2px 0 0}
-.salvar-linha{display:flex;gap:6px;align-items:stretch;margin-top:6px}
+.salvar-titulo{max-width:100%;overflow-wrap:anywhere;font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;font-size:16px;font-weight:900;letter-spacing:.01em;text-transform:uppercase;color:var(--tinta);margin:0}
+.salvar-redes{max-width:100%;overflow-wrap:anywhere;font-size:12px;font-weight:500;color:var(--tinta2);line-height:1.4;margin:2px 0 0}
+.salvar-linha{display:flex;gap:6px;align-items:stretch;margin-top:6px;min-width:0;max-width:100%}
 #linkInput{flex:1;min-width:0;border:2.5px solid var(--linha);border-radius:14px;
  background:var(--campo);padding:6px 12px;font-size:14px;outline:none;transition:box-shadow .15s}
 #linkInput:focus{box-shadow:0 0 0 3px var(--amarelo)}
@@ -134,15 +132,15 @@ html[data-tema="escuro"] .contagem .sublinhado{color:#16130e}
 #linkInput:focus{box-shadow:2px 2px 0 var(--sombra-cor)}
 /* sem seletor de pasta aqui: salva em Sem pasta e move depois no card.
    Botao pequeno/discreto/animado, colado no campo do link (margin-top:3px) */
-.salvar-centro{display:flex;justify-content:center;margin-top:6px}
+.salvar-centro{display:flex;justify-content:center;margin-top:4px}
 #salvarBtn{background:var(--coral);color:var(--coral-tinta);border:2.5px solid var(--linha);
- border-radius:14px;padding:6px 16px;min-height:36px;font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;
- font-weight:900;font-size:14px;letter-spacing:.03em;text-transform:uppercase;
+ border-radius:999px;padding:3px 12px;min-height:30px;font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;
+ font-weight:900;font-size:12px;letter-spacing:.03em;text-transform:uppercase;
  display:inline-flex;align-items:center;gap:6px;
  box-shadow:4px 4px 0 var(--sombra-cor);
  animation:salvarPulsa 2.2s ease-in-out infinite;
  transition:transform .09s,box-shadow .09s}
-#salvarBtn svg{width:20px;height:20px}
+#salvarBtn svg{width:15px;height:15px}
 @keyframes salvarPulsa{0%{box-shadow:4px 4px 0 var(--sombra-cor),0 0 0 0 rgba(255,107,94,.55)}
  70%{box-shadow:4px 4px 0 var(--sombra-cor),0 0 0 7px rgba(255,107,94,0)}
  100%{box-shadow:4px 4px 0 var(--sombra-cor),0 0 0 0 rgba(255,107,94,0)}}
@@ -190,14 +188,14 @@ html[data-tema="escuro"] .contagem .sublinhado{color:#16130e}
  font-size:15px;font-weight:900;color:var(--tinta2)}
 .busca-icone:active{transform:scale(.88)}
 /* ===== grade de cards ===== */
-.grade{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;position:relative;margin-top:12px;padding-top:8px}
+.grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 12px;position:relative;margin-top:12px;padding:14px 2px 4px;min-width:0}
 @media(min-width:640px){.slogan h1{font-size:48px}.topo img.icone{width:56px;height:56px}}
 @media(min-width:1024px){.grade{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:920px){.grade{grid-template-columns:repeat(4,1fr)}}
 .card{background:var(--superficie);border:2.5px solid var(--linha);border-radius:18px;
  box-shadow:5px 5px 0 var(--sombra-cor);display:flex;flex-direction:column;
  animation:cascata .4s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i,0)*45ms);
- min-width:0;position:relative}
+ min-width:0;max-width:100%;position:relative;overflow:visible}
 @keyframes cascata{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 .card.fixou{animation:popFixar .45s cubic-bezier(.2,1.8,.4,1)}
 @keyframes popFixar{0%{transform:scale(1)}40%{transform:scale(1.04) rotate(-.6deg)}100%{transform:scale(1)}}
@@ -212,7 +210,7 @@ html[data-tema="escuro"] .contagem .sublinhado{color:#16130e}
  font-weight:900;letter-spacing:-.01em;line-height:1.12;
  font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;text-transform:uppercase;font-size:24px;color:#16130e}
 
-.capa .selo-fixo{position:absolute;left:48px;top:-12px;z-index:3;background:var(--coral);color:#16130e;
+.card .selo-fixo{position:absolute;left:52px;top:-12px;z-index:3;background:var(--coral);color:#16130e;
  border:2px solid var(--linha);border-radius:999px;font-size:10px;font-weight:800;text-transform:uppercase;
  padding:2px 8px;box-shadow:2px 2px 0 var(--sombra-cor)}
 .card-num{position:absolute;top:-12px;left:8px;z-index:3;color:#16130e;
@@ -238,7 +236,7 @@ html[data-tema="escuro"] .contagem .sublinhado{color:#16130e}
  border-left:4px solid var(--amarelo);background:#fdf3d7;padding:4px 8px;display:-webkit-box;
  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 html[data-tema="escuro"] .card-nota{background:#38301c}
-.card-meta{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta2);line-height:1.5;margin-top:6px}
+.card-meta{overflow-wrap:anywhere;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta2);line-height:1.5;margin-top:6px}
 .mover-rotulo{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta)}
 .card-acoes-linha{display:contents}
 .card-acoes .acao{flex:none;width:auto;min-height:28px;height:auto;border:2px solid var(--linha);
@@ -248,8 +246,8 @@ html[data-tema="escuro"] .card-nota{background:#38301c}
 .card-acoes .acao.ligado{background:var(--coral);color:#16130e}
 .card-rodape{display:flex;align-items:center;gap:8px;padding:4px 8px;border-top:2.5px solid var(--linha);
  border-radius:0 0 15px 15px;font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;
- font-weight:900;font-size:12px;text-transform:uppercase;color:#16130e;text-decoration:none;min-width:0}
-.card-rodape .dominio{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ font-weight:900;font-size:11px;line-height:1.25;text-transform:uppercase;color:#16130e;text-decoration:none;min-width:0;max-width:100%;overflow:hidden}
+.card-rodape .dominio{flex:1 1 auto;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-rodape .seta{flex:none;font-size:20px;line-height:1}
 .card-acoes{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:auto;padding-top:8px}
 .card-acoes select{max-width:92px;min-width:0;min-height:28px;border:2.5px solid var(--linha);
@@ -262,7 +260,7 @@ html[data-tema="escuro"] .card-nota{background:#38301c}
 .vazio{grid-column:1/-1;text-align:center;padding:34px 16px;border:2.5px dashed var(--linha);
  border-radius:16px;color:var(--tinta2);font-weight:700;line-height:1.5;background:var(--superficie)}
 .vazio b{color:var(--tinta);font-size:16px}
-.esqueleto{aspect-ratio:8/5;background:linear-gradient(100deg,var(--rosa-pastel) 40%,var(--superficie) 50%,var(--rosa-pastel) 60%);
+.esqueleto{aspect-ratio:8/5;background:linear-gradient(100deg,var(--menta) 40%,var(--superficie) 50%,var(--menta) 60%);
  background-size:200% 100%;animation:brilho 1.1s linear infinite}
 @keyframes brilho{from{background-position:180% 0}to{background-position:-20% 0}}
 /* ===== entrada / pausado ===== */
@@ -360,7 +358,7 @@ html[data-tema="escuro"] .aba.ativo{color:#0c2420}
 .admin-acoes{display:flex;gap:8px;margin-top:9px}
 .admin-acoes button{flex:1;border:2px solid var(--linha);border-radius:10px;padding:9px 6px;
  font-weight:900;font-size:13px;background:var(--menta)}
-.admin-acoes button.desativar{background:var(--rosa-pastel)}
+.admin-acoes button.desativar{background:var(--pessego)}
 /* ===== toast ===== */
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;
  transform:translate(-50%,80px);background:var(--tinta);color:var(--papel);
@@ -632,12 +630,11 @@ const CORES_PASTA=[
  {id:"roxo",claro:"#c9b3f2",escuro:"#55407e"},
  {id:"limao",claro:"#c6e265",escuro:"#5c7020"},
  {id:"teal",claro:"#7fd1c4",escuro:"#1f5a51"},
- {id:"rosa",claro:"#f6b8c6",escuro:"#7a3a4a"},
  {id:"ceu",claro:"#a9cfee",escuro:"#33526e"},
  {id:"pessego",claro:"#f8c98a",escuro:"#7a5520"},
  {id:"menta",claro:"#a5e3c2",escuro:"#2c5c42"}];
 const corPasta=id=>{
- const c=CORES_PASTA.find(x=>x.id===id)||CORES_PASTA[0];
+ const c=CORES_PASTA.find(x=>x.id===(id==="rosa"?"ceu":id))||CORES_PASTA[0];
  return document.documentElement.dataset.tema==="escuro"?c.escuro:c.claro;
 };
 function pastasIniciais(){
@@ -1425,13 +1422,13 @@ function cardHtml(post,i){
  const corCiclo=ciclo[i%ciclo.length];
  const rodapeCor=pasta&&pasta.name!=="Sem pasta"?corPasta(pasta.color):corCiclo;
  return`<article class="card" style="--i:${Math.min(i,10)}" data-card="${esc(post.id)}">
+  <span class="card-num" style="background:${corCiclo}">${String(i+1).padStart(2,"0")}</span>
+  ${post.pinned?'<span class="selo-fixo">📌 fixado</span>':""}
+  <button class="capa-btn fav ${post.fav?"ligado":""}" data-acao="favoritar" data-id="${esc(post.id)}"
+    aria-label="${post.fav?"Desfavoritar":"Favoritar"} post" title="Favorito">${ICONES.estrela}</button>
   <div class="capa">
-   <span class="card-num" style="background:${corCiclo}">${String(i+1).padStart(2,"0")}</span>
    <a href="${esc(post.url)}" target="_blank" rel="noopener noreferrer"
      aria-label="Abrir post: ${esc(post.title)}" style="display:block;height:100%">${capaHtml(post)}</a>
-   ${post.pinned?'<span class="selo-fixo">📌 fixado</span>':""}
-   <button class="capa-btn fav ${post.fav?"ligado":""}" data-acao="favoritar" data-id="${esc(post.id)}"
-     aria-label="${post.fav?"Desfavoritar":"Favoritar"} post" title="Favorito">${ICONES.estrela}</button>
   </div>
   <div class="card-corpo">
    <a class="card-titulo" href="${esc(post.url)}" target="_blank" rel="noopener noreferrer">${esc(post.title)}</a>
