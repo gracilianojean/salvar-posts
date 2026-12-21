@@ -6,6 +6,12 @@
 <title>salve isso — guarde links em pastas</title>
 <meta name="description" content="Salve posts e links de qualquer rede em pastas, com capa e título automáticos. 7 dias grátis, depois R$ 10/mês.">
 <meta name="theme-color" content="#f6f1e7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="salve isso">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="salve isso">
 <meta property="og:locale" content="pt_BR">
@@ -98,6 +104,8 @@ input,select,textarea{font:inherit;color:var(--tinta)}
 #baixarApk:active{animation:none;transform:scale(.93)}
 @keyframes balancaBaixar{0%,100%{transform:translateY(0) rotate(-1deg)}
  50%{transform:translateY(-1.5px) rotate(1deg)}}
+#configBtn{width:36px;min-height:32px;padding:0;justify-content:center}
+#configBtn svg{width:16px;height:16px}
 #temaBtn{width:56px;height:32px;min-height:32px;padding:0;justify-content:center;border-radius:999px}
 #temaBtn svg{width:16px;height:16px}
 .faixas{display:flex;height:7px;border:2px solid var(--linha);border-radius:4px;overflow:hidden;margin:2px 0 8px}
@@ -310,7 +318,7 @@ html[data-tema="escuro"] .card-nota{background:#38301c}
 .folha.aberta{transform:none;visibility:visible;pointer-events:auto}
 .folha h2{margin:2px 0 6px;font-size:20px;font-weight:900}
 .folha label{display:block;font-size:12.5px;font-weight:800;margin:12px 0 4px}
-.folha input[type="text"],.folha textarea,.folha select{width:100%;border:2px solid var(--linha);
+.folha input[type="text"],.folha input[type="password"],.folha textarea,.folha select{width:100%;border:2px solid var(--linha);
  border-radius:11px;background:var(--campo);padding:10px;font-size:14.5px;outline:none}
 .folha textarea{min-height:64px;resize:vertical}
 .folha .linha-botoes{display:flex;gap:8px;margin-top:16px}
@@ -368,6 +376,13 @@ html[data-tema="escuro"] .card-nota{background:#38301c}
 .confete{position:fixed;z-index:59;width:8px;height:8px;border-radius:2px;pointer-events:none;
  animation:confeteCai .9s ease-out forwards}
 @keyframes confeteCai{to{transform:translate(var(--dx),70px) rotate(320deg);opacity:0}}
+.aviso-ios{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:55;
+ background:var(--superficie);color:var(--tinta);border:2.5px solid var(--linha);border-radius:16px;
+ box-shadow:5px 5px 0 var(--sombra-cor);padding:12px 14px;display:flex;gap:10px;align-items:flex-start;
+ max-width:520px;margin:0 auto;font-size:13.5px;line-height:1.45;font-weight:600}
+.aviso-ios b{display:block;font-size:14.5px}
+.aviso-ios .fechar{flex:none;width:30px;height:30px;border:2px solid var(--linha);border-radius:9px;
+ background:var(--chip);color:var(--tinta);display:grid;place-items:center;font-weight:900}
 footer{margin-top:48px;border-top:3px solid var(--linha);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:var(--tinta)}
 footer .marca{font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;font-size:14px;text-transform:uppercase}
 footer .frase{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
@@ -398,6 +413,7 @@ footer .frase{font-size:12px;font-weight:700;text-transform:uppercase;letter-spa
   <div class="linha-selo">
    <button class="sub" id="subTopo" title="Conta e assinatura">seus links em pastas</button>
    <button class="topo-btn" id="contaBtn">conta</button>
+   <button class="topo-btn" id="configBtn" aria-label="Configurações" title="Configurações"></button>
    <a class="topo-btn" id="baixarApk" href="salvar-posts.apk" download>baixar app</a>
   </div>
   <section class="salvar-painel" id="salvarPainel">
@@ -600,6 +616,24 @@ function apagarPasta(posts,pastas,idApagar,idSemPasta){
  });
  return{pastas:restantes,posts:novosPosts,movidos,destinoId:destino.id};
 }
+/* Validacao da troca de senha (pura): devolve o erro ou null. */
+function validarTrocaSenha(atual,nova,confirma){
+ if(!atual)return"Digite sua senha atual.";
+ if(!nova||nova.length<6)return"A nova senha precisa de pelo menos 6 caracteres.";
+ if(nova===atual)return"A nova senha precisa ser diferente da atual.";
+ if(nova!==confirma)return"A confirmação não bate com a nova senha.";
+ return null;
+}
+/* Aviso de instalacao no iPhone/iPad: so Safari, nao instalado,
+   nao dispensado e nunca dentro do APK Android. */
+function deveMostrarAvisoIos(ua,standalone,dispensado,ehApk,plataforma,toques){
+ if(ehApk||standalone||dispensado)return false;
+ const u=String(ua||"");
+ const ios=/iPhone|iPad|iPod/.test(u)||(plataforma==="MacIntel"&&toques>1);
+ if(!ios)return false;
+ if(/CriOS|FxiOS|EdgiOS|OPiOS|Android/.test(u))return false;
+ return /Safari/.test(u);
+}
 /* ===== FIM DAS FUNCOES PURAS ===== */
 
 const ICONE=document.querySelector('link[rel="icon"]').href;
@@ -623,6 +657,7 @@ const ICONES={
  baixar:I('<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/>'),
  marcador:I('<path d="M6 3h12v18l-6-4.5L6 21z"/>'),
  compartilhar:I('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/>'),
+ engrenagem:I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/>'),
  colar:I('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>')
 };
 const CORES_PASTA=[
@@ -688,7 +723,7 @@ async function httpJson(metodo,url,corpo,cabecalhos){
 const FB={apiKey:"AIzaSyA5UMjlxBfUOr6LigKf-JszklSJ1cA8plY",projectId:"salvar-posts"};
 let AUTH={uid:null,email:"",nome:"",emailVerified:false,idToken:null,refreshToken:null,
  tokenExp:0,trialUntil:null,paidUntil:null,disabled:false,subExists:false,planKnown:false,
- trialBlocked:false,sync:"idle",dirty:false,syncTimer:null,adminSubs:null,adminBusy:false};
+ trialBlocked:false,sync:"idle",dirty:false,syncTimer:null,adminSubs:null,adminBusy:false,temSenha:true};
 let banco={nome:"",posts:[],folders:[],donoImportado:false};
 const lsGet=k=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}};
 const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -731,7 +766,8 @@ function erroApi(dados,status){
   USER_DISABLED:"Esta conta foi desativada.",
   TOKEN_EXPIRED:"Sua sessão expirou. Entre de novo.",
   PERMISSION_DENIED:"Sem permissão para isso nesta conta.",
-  UNAUTHENTICATED:"Sua sessão expirou. Entre de novo."};
+  UNAUTHENTICATED:"Sua sessão expirou. Entre de novo.",
+  CREDENTIAL_TOO_OLD_LOGIN_AGAIN:"Por segurança, saia e entre de novo antes de mudar a senha."};
  const e=new Error(mapa[codigo]||"Algo deu errado. Confira a conexão e tente de novo.");
  e.status=status;e.codigo=codigo;return e;
 }
@@ -777,6 +813,8 @@ async function consultarUsuario(){
  const d=await postJson(authUrl("lookup"),{idToken:AUTH.idToken});
  const u=(d.users||[])[0]||{};
  AUTH.email=u.email||AUTH.email;AUTH.emailVerified=!!u.emailVerified;
+ const provedores=(u.providerUserInfo||[]).map(x=>x.providerId);
+ if(provedores.length)AUTH.temSenha=provedores.includes("password");
  if(u.displayName&&!AUTH.nome)AUTH.nome=u.displayName;
  return u;
 }
@@ -1786,6 +1824,8 @@ $("#temaBtn").onclick=()=>{
 if(ehApk)$("#baixarApk").hidden=true;
 else $("#baixarApk").innerHTML=ICONES.baixar+"<span>baixar app</span>";
 $("#contaBtn").onclick=abrirConta;
+$("#configBtn").innerHTML=ICONES.engrenagem;
+$("#configBtn").onclick=abrirConfiguracoes;
 $("#subTopo").onclick=abrirConta;
 $("#sairBtn").onclick=()=>sair();
 function entrarNoApp(){
@@ -1913,7 +1953,7 @@ function sair(){
  if(uidAtual)lsSet("sp-cache-"+uidAtual,null);
  AUTH={uid:null,email:"",nome:"",emailVerified:false,idToken:null,refreshToken:null,
   tokenExp:0,trialUntil:null,paidUntil:null,disabled:false,subExists:false,planKnown:false,
-  trialBlocked:false,sync:"idle",dirty:false,syncTimer:null,adminSubs:null,adminBusy:false};
+  trialBlocked:false,sync:"idle",dirty:false,syncTimer:null,adminSubs:null,adminBusy:false,temSenha:true};
  banco={nome:"",posts:[],folders:[],donoImportado:false};
  aparelhoPromise=null;filtroAtual={tipo:"todos"};termoBusca="";
  fecharPainelPastas();fecharFolha();vistaEntrada="entrar";mostrarEntrada();
@@ -2079,6 +2119,75 @@ function abrirComprarAgora(){
  };
  $("#comprarVoltar").onclick=fecharFolha;
 }
+/* ===== Configuracoes: mudar a senha da conta =====
+   Reautentica com a senha atual e troca via accounts:update.
+   As senhas nunca sao guardadas nem registradas. */
+async function abrirConfiguracoes(){
+ abrirFolha(`<h2>Configurações</h2>
+  <p class="codigo-conta">${esc(AUTH.email)}</p>
+  <p class="nota-conta">Conferindo sua conta…</p>`);
+ try{await consultarUsuario()}catch(e){/* sem rede: mostra o formulario e o envio avisa */}
+ if(!AUTH.temSenha){
+  abrirFolha(`<h2>Configurações</h2>
+   <p class="codigo-conta">${esc(AUTH.email)}</p>
+   <p class="nota-conta">Sua conta entra por um provedor sem senha
+   (por exemplo, Google), então não há senha para mudar aqui.
+   Para trocar o acesso, use as configurações desse provedor.</p>
+   <div class="acoes"><button class="btn" id="configVoltar">Voltar aos posts</button></div>`);
+  $("#configVoltar").onclick=fecharFolha;return;
+ }
+ abrirFolha(`<h2>Configurações</h2>
+  <p class="codigo-conta">${esc(AUTH.email)}</p>
+  <h2 style="font-size:16px;margin-top:14px">Mudar senha</h2>
+  <form id="formSenha">
+   <label for="senhaAtual">Senha atual</label>
+   <input id="senhaAtual" type="password" autocomplete="current-password" required>
+   <label for="senhaNova">Nova senha</label>
+   <input id="senhaNova" type="password" autocomplete="new-password" minlength="6" required>
+   <label for="senhaConfirma">Confirmar nova senha</label>
+   <input id="senhaConfirma" type="password" autocomplete="new-password" minlength="6" required>
+   <div class="acoes" style="margin-top:16px">
+    <button class="btn principal" type="submit">Mudar senha</button>
+    <button class="btn" type="button" id="configVoltar">Voltar aos posts</button>
+   </div>
+  </form>
+  <div class="erro" id="configMsg" role="alert"></div>
+  <p class="nota-conta">A nova senha vale na hora, no site e no app.
+  Seus posts, pastas e plano continuam iguais.</p>`);
+ $("#configVoltar").onclick=fecharFolha;
+ $("#formSenha").onsubmit=enviarTrocaSenha;
+}
+async function enviarTrocaSenha(e){
+ e.preventDefault();
+ const form=e.target,msg=$("#configMsg");
+ const atual=$("#senhaAtual").value,nova=$("#senhaNova").value,confirma=$("#senhaConfirma").value;
+ const erro=validarTrocaSenha(atual,nova,confirma);
+ if(erro){msg.className="erro";msg.textContent=erro;return}
+ ocupado(form,true);msg.className="ok-msg";msg.textContent="Mudando sua senha…";
+ try{
+  let d;
+  try{
+   d=await postJson(authUrl("signInWithPassword"),
+    {email:AUTH.email,password:atual,returnSecureToken:true});
+  }catch(err){
+   if(err.codigo==="INVALID_LOGIN_CREDENTIALS"||err.codigo==="INVALID_PASSWORD")
+    throw new Error("Senha atual incorreta. Confira e tente de novo.");
+   throw err;
+  }
+  guardarSessao(d,AUTH.email);
+  const r=await postJson(authUrl("update"),
+   {idToken:AUTH.idToken,password:nova,returnSecureToken:true});
+  guardarSessao(r,AUTH.email);
+  form.reset();ocupado(form,false);
+  msg.className="ok-msg";msg.textContent="Senha alterada com sucesso.";
+  toast("Senha alterada com sucesso");
+ }catch(err){
+  ocupado(form,false);
+  msg.className="erro";
+  msg.textContent=err.offline?"Sem conexão. Confira a internet e tente de novo."
+   :(err.message||"Não deu para mudar a senha. Tente de novo.");
+ }
+}
 /* ===== Conta / admin ===== */
 function abrirConta(){
  const a=acesso();
@@ -2208,6 +2317,34 @@ document.addEventListener("focusin",e=>{
   setTimeout(()=>{try{el.scrollIntoView({block:"center",behavior:reduzMov?"auto":"smooth"})}catch(_){}},280);
  }
 });
+/* ===== PWA (site): service worker network-first + aviso iPhone =====
+   No APK nada disso roda: o app Android ja esta instalado. */
+if(!ehApk&&"serviceWorker" in navigator&&location.protocol==="https:"){
+ addEventListener("load",()=>{
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+ });
+}
+function mostrarAvisoIosSePreciso(){
+ const standalone=!!navigator.standalone||
+  matchMedia("(display-mode: standalone)").matches;
+ let dispensado=false;
+ try{dispensado=localStorage.getItem("sp-ios-instalar-dispensado")==="1"}catch(e){}
+ if(!deveMostrarAvisoIos(navigator.userAgent,standalone,dispensado,ehApk,
+   navigator.platform,navigator.maxTouchPoints||0))return;
+ const aviso=document.createElement("div");
+ aviso.className="aviso-ios";aviso.id="avisoIos";
+ aviso.innerHTML=`<div><b>Instalar o salve isso no iPhone</b>
+  Toque em <b style="display:inline">Compartilhar</b> no Safari e depois em
+  <b style="display:inline">Adicionar à Tela de Início</b>. Ele abre como app,
+  com a mesma conta.</div>
+  <button class="fechar" aria-label="Fechar aviso">×</button>`;
+ aviso.querySelector(".fechar").onclick=()=>{
+  try{localStorage.setItem("sp-ios-instalar-dispensado","1")}catch(e){}
+  aviso.remove();
+ };
+ document.body.appendChild(aviso);
+}
+mostrarAvisoIosSePreciso();
 /* ===== inicio ===== */
 $("#iconeTopo").src=ICONE;
 aplicarTema();
