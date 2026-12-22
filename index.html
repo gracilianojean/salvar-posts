@@ -1345,6 +1345,35 @@ function fecharFolha(){
  $("#veu").classList.remove("aberto");$("#folha").classList.remove("aberta");
 }
 $("#veu").onclick=fecharFolha;
+/* Confirmacao DENTRO do app (folha), nunca o dialogo nativo do
+   navegador: no APK (WebView sem WebChromeClient) esse dialogo e
+   suprimido e devolve false em silencio — era por isso que tocar em
+   Excluir nao excluía nada no app. A folha funciona igual no site e
+   no APK, com o visual do teste. */
+function confirmarNaFolha(titulo,texto,rotuloSim){
+ return new Promise(resolve=>{
+  abrirFolha(`<h2>${esc(titulo)}</h2><p>${esc(texto)}</p>
+   <div class="linha-botoes">
+    <button class="btn" id="confNao">Cancelar</button>
+    <button class="btn principal" id="confSim">${esc(rotuloSim||"Confirmar")}</button>
+   </div>`);
+  let feito=false;
+  const fim=v=>{if(feito)return;feito=true;fecharFolha();resolve(v)};
+  $("#confNao").onclick=()=>fim(false);
+  $("#confSim").onclick=()=>fim(true);
+  $("#veu").onclick=()=>{feito=true;fecharFolha();resolve(false)};
+ });
+}
+function avisarNaFolha(titulo,texto){
+ return new Promise(resolve=>{
+  abrirFolha(`<h2>${esc(titulo)}</h2><p>${esc(texto)}</p>
+   <div class="linha-botoes"><button class="btn principal" id="avisoOk">Entendi</button></div>`);
+  let feito=false;
+  const fim=()=>{if(feito)return;feito=true;fecharFolha();resolve()};
+  $("#avisoOk").onclick=fim;
+  $("#veu").onclick=()=>{feito=true;fecharFolha();resolve()};
+ });
+}
 
 /* --- chips (deck deslizavel: arrastar destaca, soltar seleciona) --- */
 function redesPresentes(){
@@ -1569,9 +1598,12 @@ async function acaoCard(acao,id,btn){
   try{await navigator.clipboard.writeText(post.url);toast("Link copiado")}
   catch(e){toast(post.url)}
  }else if(acao==="excluir"){
-  if(!confirm("Excluir este post salvo?\n\n"+post.title))return;
+  const okExcluir=await confirmarNaFolha("Excluir este post salvo?",
+   post.title,"Excluir");
+  if(!okExcluir)return;
   banco.posts=banco.posts.filter(p=>p.id!==id);
-  salvar();renderDeck();renderGrade();toast("Post excluído");
+  salvar();atualizarContagem();renderDeck();renderGrade();
+  toast("Post excluído");
  }else if(acao==="editar"){
   abrirEditarPost(post);
  }
@@ -1710,10 +1742,11 @@ function renderPainelPastas(){
   };
  });
  painel.querySelectorAll("[data-apagar-pasta]").forEach(btn=>{
-  btn.onclick=()=>{
+  btn.onclick=async()=>{
    if(banco.folders.length<=1){toast("Precisa ficar pelo menos uma pasta");return}
    const pasta=banco.folders.find(f=>f.id===btn.dataset.apagarPasta);
-   if(!confirm("Apagar a pasta “"+(pasta?pasta.name:"")+"”? Os posts vão para Sem pasta."))return;
+   if(!await confirmarNaFolha("Apagar esta pasta?",
+    "“"+(pasta?pasta.name:"")+"” — os posts vão para Sem pasta.","Apagar"))return;
    const resultado=apagarPasta(banco.posts,banco.folders,btn.dataset.apagarPasta,uid());
    banco.folders=resultado.pastas;banco.posts=resultado.posts;
    if(filtroAtual.tipo==="pasta"&&filtroAtual.id===btn.dataset.apagarPasta)
@@ -1947,8 +1980,9 @@ async function enviarRecuperar(e){
    :(err.message||"Algo deu errado. Tente de novo."));
  }
 }
-function sair(){
- if(AUTH.dirty&&!confirm("Há alterações ainda não sincronizadas neste aparelho. Sair agora pode perdê-las. Sair mesmo assim?"))return;
+async function sair(){
+ if(AUTH.dirty&&!await confirmarNaFolha("Sair mesmo assim?",
+  "Há alterações ainda não sincronizadas neste aparelho. Sair agora pode perdê-las.","Sair"))return;
  const uidAtual=AUTH.uid;
  lsSet("sp-session",null);
  if(uidAtual)lsSet("sp-cache-"+uidAtual,null);
@@ -1963,16 +1997,16 @@ async function reenviarConfirmacao(){
  try{
   await garantirToken();
   await postJson(authUrl("sendOobCode"),{requestType:"VERIFY_EMAIL",idToken:AUTH.idToken});
-  alert("E-mail de confirmação enviado para "+AUTH.email+". Confira a caixa de entrada e o spam.");
- }catch(e){alert(e.offline?"Sem conexão agora. Tente de novo quando a internet voltar."
+  await avisarNaFolha("E-mail enviado","E-mail de confirmação enviado para "+AUTH.email+". Confira a caixa de entrada e o spam.");
+ }catch(e){await avisarNaFolha("Não deu para enviar",e.offline?"Sem conexão agora. Tente de novo quando a internet voltar."
   :(e.message||"Não deu para enviar agora."))}
 }
 async function jaConfirmei(){
  try{
   AUTH.tokenExp=0;await renovarSessao();await consultarUsuario();saveCache();
   if(AUTH.emailVerified){await carregarConta()}
-  else alert("Ainda não aparece confirmado. Abra o link do e-mail e toque aqui de novo.");
- }catch(e){alert(e.offline?"Sem conexão agora. Tente de novo quando a internet voltar."
+  else await avisarNaFolha("Ainda não confirmado","Ainda não aparece confirmado. Abra o link do e-mail e toque aqui de novo.");
+ }catch(e){await avisarNaFolha("Algo deu errado",e.offline?"Sem conexão agora. Tente de novo quando a internet voltar."
   :(e.message||"Algo deu errado."))}
 }
 function blocoPix(){
@@ -2223,8 +2257,9 @@ function abrirConta(){
  };
  const ce=$("#contaConfirmar");
  if(ce)ce.onclick=()=>{
-  if(confirm("Já abriu o link de confirmação que chegou no seu e-mail? Toque em OK para conferir; Cancelar reenvia o e-mail."))
-   jaConfirmei();else reenviarConfirmacao();
+  confirmarNaFolha("Confirmar e-mail",
+   "Já abriu o link de confirmação que chegou no seu e-mail?","Já abri, conferir")
+   .then(ok=>{if(ok)jaConfirmei();else reenviarConfirmacao()});
  };
  const adm=$("#contaAdmin");if(adm)adm.onclick=abrirAdmin;
  $("#contaSair").onclick=sair;
@@ -2285,7 +2320,8 @@ async function abrirAdmin(){
    }catch(e){msg(e.message||"Não deu para ativar.");b.disabled=false}
   });
   lista.querySelectorAll("[data-admin-desativar]").forEach(b=>b.onclick=async()=>{
-   if(!confirm("Desativar o acesso de "+(b.dataset.email||"esta conta")+"? Os posts ficam guardados."))return;
+   if(!await confirmarNaFolha("Desativar acesso?",
+    "Desativar o acesso de "+(b.dataset.email||"esta conta")+"? Os posts ficam guardados.","Desativar"))return;
    b.disabled=true;
    try{
     await adminDefinir(b.dataset.adminDesativar,b.dataset.email,"desativar");
