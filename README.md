@@ -10,6 +10,9 @@ título automáticos quando a rede libera — site e app Android com a mesma con
   (limpar o navegador troca o código).
 - Dá para comprar antes ou durante o teste sem perder os dias grátis: os
   30 dias pagos somam depois do teste.
+- Dois modos de visualização com interruptor no topo: o atual em grade e o
+  modo Lista (cards largos, barra inferior e botão + para salvar); a
+  escolha fica guardada no aparelho.
 - Fixe posts no topo, favorite, pesquise por título, autor, nota, pasta ou
   rede, e compartilhe links direto para o app pelo botão Compartilhar.
 - Pré-visualização só para post público. No app, a capa é buscada do seu
