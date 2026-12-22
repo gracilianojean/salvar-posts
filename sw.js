@@ -2,7 +2,7 @@
    HTML sempre network-first (nunca serve versao velha travada);
    so icones/manifest entram em cache, com revalidacao em segundo plano.
    Trocar a versao do cache a cada mudanca de icone/manifest. */
-const CACHE = "salve-isso-pwa-v1";
+const CACHE = "salve-isso-pwa-v2";
 const ESTATICOS = ["icone-192.png", "icone-512.png", "icone-maskable-512.png",
   "apple-touch-icon.png", "manifest.webmanifest"];
 
