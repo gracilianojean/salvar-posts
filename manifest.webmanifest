@@ -1,7 +1,7 @@
 {
   "name": "salve isso",
   "short_name": "salve isso",
-  "description": "Guarde posts e links de qualquer rede em pastas, com capa e título automáticos.",
+  "description": "Guarde posts e links de qualquer rede em pastas, com capa e título automáticos. Grátis, login opcional.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

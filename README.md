@@ -1,15 +1,13 @@
 # salve isso
 
 Guarde posts e links de qualquer rede social ou site em pastas, com capa e
-título automáticos quando a rede libera — site e app Android com a mesma conta.
+título automáticos quando a rede libera — site e app Android.
 
-- 7 dias grátis para contas novas; depois, R$ 10/mês via Pix.
-- O teste grátis é um por aparelho: para evitar testes repetidos com outro
-  e-mail no mesmo aparelho, guardamos só um código embaralhado (hash) do
-  aparelho, sem rastreio. No site essa trava é mais fraca que no app
-  (limpar o navegador troca o código).
-- Dá para comprar antes ou durante o teste sem perder os dias grátis: os
-  30 dias pagos somam depois do teste.
+- **Grátis**, com aviso discreto "Apoie o projeto" (Pix de valor livre,
+  sem obrigação).
+- **Login opcional**: sem conta, tudo fica guardado neste aparelho; com
+  conta, posts e pastas sincronizam entre site e app. Ao entrar, o que já
+  estava no aparelho se junta com o da conta, sem apagar nada.
 - Dois modos de visualização com interruptor no topo: o atual em grade e o
   modo Lista (cards largos, barra inferior e botão + para salvar); a
   escolha fica guardada no aparelho.
@@ -20,4 +18,3 @@ título automáticos quando a rede libera — site e app Android com a mesma con
   recebem o link salvo e o seu IP, com limite de cerca de 5 prévias por dia
   nesses serviços. Post privado fica como cartão editável.
 - Download do app Android (APK) no topo do site, grátis.
-- Login por e-mail e senha; posts e pastas sincronizam entre site e app.
