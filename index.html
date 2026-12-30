@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>salve isso — guarde links em pastas</title>
-<meta name="description" content="Salve posts e links de qualquer rede em pastas, com capa e título automáticos. 7 dias grátis, depois R$ 5/mês.">
+<meta name="description" content="Salve posts e links de qualquer rede em pastas, com capa e título automáticos. Grátis, com login opcional para sincronizar.">
 <meta name="theme-color" content="#f6f1e7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="salve isso">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="salve isso">
-<meta property="og:description" content="Guarde links e posts de qualquer rede em pastas, com capa e título automáticos. 7 dias grátis, depois R$ 5/mês.">
+<meta property="og:description" content="Guarde links e posts de qualquer rede em pastas, com capa e título automáticos. Grátis, com login opcional para sincronizar.">
 <meta property="og:url" content="https://gracilianojean.github.io/salvar-posts/">
 <meta property="og:image" content="https://gracilianojean.github.io/salvar-posts/og-salve-isso.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="salve isso — guarde links e posts em pastas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="salve isso">
-<meta name="twitter:description" content="Guarde links e posts de qualquer rede em pastas, com capa e título automáticos. 7 dias grátis, depois R$ 5/mês.">
+<meta name="twitter:description" content="Guarde links e posts de qualquer rede em pastas, com capa e título automáticos. Grátis, com login opcional para sincronizar.">
 <meta name="twitter:image" content="https://gracilianojean.github.io/salvar-posts/og-salve-isso.png">
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <script>(function(){try{var t=localStorage.getItem("sp-tema");if(t==="escuro"||t==="claro")document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="escuro";var m=localStorage.getItem("sp-modo-visual");document.documentElement.dataset.modo=m==="lista"?"lista":"atual"}catch(e){document.documentElement.dataset.modo="atual"}})();</script>
@@ -271,7 +271,7 @@ html[data-tema="escuro"] .card-nota{background:#38301c}
 .esqueleto{aspect-ratio:8/5;background:linear-gradient(100deg,var(--menta) 40%,var(--superficie) 50%,var(--menta) 60%);
  background-size:200% 100%;animation:brilho 1.1s linear infinite}
 @keyframes brilho{from{background-position:180% 0}to{background-position:-20% 0}}
-/* ===== entrada / pausado ===== */
+/* ===== entrada (login opcional, em folha) ===== */
 .entrada{max-width:430px;margin:18px auto 0;position:relative}
 .entrada-cartao{background:var(--superficie);border:3px solid var(--linha);border-radius:20px;
  box-shadow:6px 6px 0 var(--sombra-cor);padding:22px 20px;text-align:center;
@@ -358,14 +358,6 @@ html[data-tema="escuro"] .card-nota{background:#38301c}
 .btn-pequeno:active{transform:scale(.94)}
 .btn-pequeno.principal{background:var(--coral);color:var(--coral-tinta)}
 .btn-pequeno.amarelo{background:var(--amarelo);color:#1c1a15}
-.admin-item{border:2px solid var(--linha);border-radius:14px;padding:11px 12px;margin-top:10px;
- box-shadow:3px 3px 0 var(--sombra-cor);background:var(--superficie)}
-.admin-item b{display:block;font-size:14px;word-break:break-all}
-.admin-item small{display:block;color:var(--tinta2);font-weight:600;font-size:12px;line-height:1.55;word-break:break-all}
-.admin-acoes{display:flex;gap:8px;margin-top:9px}
-.admin-acoes button{flex:1;border:2px solid var(--linha);border-radius:10px;padding:9px 6px;
- font-weight:900;font-size:13px;background:var(--menta)}
-.admin-acoes button.desativar{background:var(--pessego)}
 /* ===== toast ===== */
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;
  transform:translate(-50%,80px);background:var(--tinta);color:var(--papel);
@@ -386,8 +378,11 @@ html[data-tema="escuro"] .card-nota{background:#38301c}
 footer{margin-top:48px;border-top:3px solid var(--linha);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:var(--tinta)}
 footer .marca{font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;font-size:14px;text-transform:uppercase}
 footer .frase{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+#apoieBtn svg{color:var(--coral)}
+.folha .entrada-cartao{border:0;box-shadow:none;padding:2px 0 0;animation:none}
+#rodapeApoie{font-size:12px;font-weight:900;text-decoration:underline;text-underline-offset:3px;color:var(--tinta)}
 
-/* ===== interruptor Atual/Lista + modo Lista (1.9) =====
+/* ===== interruptor Atual/Lista + modo Lista (desde 1.9) =====
    Formato inspirado na captura que o Jean aprovou no teste (cards
    largos, miniatura a direita, barra inferior, + flutuante); cores e
    identidade continuam as do salve isso, sem rosa. */
@@ -505,8 +500,7 @@ html[data-modo="lista"] .aviso-ios{bottom:calc(92px + env(safe-area-inset-bottom
 </head>
 <body>
 <div class="wrap">
- <section id="telaEntrada" class="entrada" hidden></section>
- <div id="app" hidden>
+ <div id="app">
   <header class="topo">
    <img class="icone" id="iconeTopo" src="" alt="">
    <div class="slogan">
@@ -517,7 +511,7 @@ html[data-modo="lista"] .aviso-ios{bottom:calc(92px + env(safe-area-inset-bottom
      <div class="bolinhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
      <button class="topo-btn" id="temaBtn" aria-label="Alternar modo noturno"></button>
     </div>
-    <button class="topo-btn" id="sairBtn">Sair</button>
+    <button class="topo-btn" id="sairBtn">Entrar</button>
    </div>
   </header>
   <div class="lista-topo" id="listaTopo">
@@ -526,12 +520,13 @@ html[data-modo="lista"] .aviso-ios{bottom:calc(92px + env(safe-area-inset-bottom
    <button class="lista-icone-btn" id="listaBuscaBtn" aria-label="Pesquisar posts" title="Pesquisar"></button>
    <button class="lista-icone-btn" id="listaFiltroBtn" aria-label="Filtrar por pasta ou rede" title="Filtro"></button>
    <button class="lista-icone-btn" id="listaTemaBtn" aria-label="Alternar modo noturno" title="Modo noturno"></button>
-   <button class="lista-icone-btn" id="listaSairBtn" aria-label="Sair da conta" title="Sair"></button>
+   <button class="lista-icone-btn" id="listaSairBtn" aria-label="Conta" title="Conta"></button>
   </div>
   <div class="contagem" id="contagem"></div>
   <div class="linha-selo">
-   <button class="sub" id="subTopo" title="Conta e assinatura">seus links em pastas</button>
-   <button class="topo-btn" id="contaBtn">conta</button>
+   <button class="sub" id="subTopo" title="Conta (login opcional)">grátis · neste aparelho</button>
+   <button class="topo-btn" id="contaBtn">entrar</button>
+   <button class="topo-btn" id="apoieBtn" title="Apoie o projeto" aria-label="Apoie o projeto"></button>
    <button class="topo-btn" id="configBtn" aria-label="Configurações" title="Configurações"></button>
    <a class="topo-btn" id="baixarApk" href="salvar-posts.apk" download>baixar app</a>
   </div>
@@ -581,10 +576,11 @@ html[data-modo="lista"] .aviso-ios{bottom:calc(92px + env(safe-area-inset-bottom
    FUNCOES PURAS (testaveis em tests/testes-locais.mjs — sem DOM/rede)
    ===================================================================== */
 const PIX_CHAVE="jeansacramentograciliano@gmail.com";
-/* BR Code Pix: R$ 5,00, JEAN GRACILIANO/CANDEIAS, txid SALVARPOSTS, CRC 80D6 */
-const PIX_CODIGO="00020126560014br.gov.bcb.pix0134jeansacramentograciliano@gmail.com52040000530398654045.005802BR5915JEAN GRACILIANO6008CANDEIAS62150511SALVARPOSTS630480D6";
+/* BR Code Pix "Apoie o projeto": VALOR LIVRE (sem campo 54), chave do
+   Jean, JEAN DE S S GRACILIANO/CANDEIAS, CRC F4E9 — mesmo payload ja
+   publicado e decode-verificado no Entrelinhas/Utilie. */
+const PIX_CODIGO="00020101021126560014br.gov.bcb.pix0134jeansacramentograciliano@gmail.com5204000053039865802BR5922JEAN DE S S GRACILIANO6008CANDEIAS62070503***6304F4E9";
 const DONO_EMAIL="jeansacramentograciliano@gmail.com";
-const DIA_MS=86400000;
 const ehDono=email=>String(email||"").trim().toLowerCase()===DONO_EMAIL;
 
 function crc16Pix(texto){
@@ -699,23 +695,6 @@ function filtrarPosts(posts,pastas,filtro,termo){
  if(termo)lista=lista.filter(p=>postCasaBusca(p,termo,pastas));
  return ordenarPosts(lista);
 }
-/* Estado da assinatura (puro): dono verificado gratis p/ sempre. */
-function acessoPuro(estado,agora){
- if(estado.donoVerificado)return{ok:true,tipo:"dono",dias:0};
- if(estado.disabled)return{ok:false,tipo:"pausado",dias:0};
- if(estado.trialUntil&&estado.trialUntil>agora)
-  return{ok:true,tipo:"teste",dias:Math.ceil((estado.trialUntil-agora)/DIA_MS),
-   pagoAte:estado.paidUntil&&estado.paidUntil>estado.trialUntil?estado.paidUntil:null};
- if(estado.paidUntil&&estado.paidUntil>agora)
-  return{ok:true,tipo:"pago",dias:Math.ceil((estado.paidUntil-agora)/DIA_MS),pagoAte:estado.paidUntil};
- if(estado.trialBlocked)return{ok:false,tipo:"aparelho",dias:0};
- return{ok:false,tipo:"pausado",dias:0};
-}
-/* Stacking: pagar durante o teste nao corta os dias gratis. */
-function baseAtivacao(sub,agora){
- return Math.max(agora,(sub&&sub.trialUntil)||0,(sub&&sub.paidUntil)||0);
-}
-function ativacaoAte(sub,agora){return baseAtivacao(sub,agora)+30*DIA_MS}
 /* Juncao sem perda (pura): posts/pastas de "extra" entram em "base" sem
    apagar nada. Pasta com mesmo nome (sem acento/caixa) e a mesma pasta;
    post repetido (mesmo id ou mesma URL) funde os campos, nunca duplica.
@@ -801,7 +780,8 @@ function deveMostrarAvisoIos(ua,standalone,dispensado,ehApk,plataforma,toques){
 /* ===== FIM DAS FUNCOES PURAS ===== */
 
 const ICONE=document.querySelector('link[rel="icon"]').href;
-const QR_PIX_SVG=`<svg viewBox="0 0 61 61" role="img" aria-label="QR code Pix de R$ 5 para jeansacramentograciliano@gmail.com" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="61" height="61" fill="#fff"/><path d="M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM21 4h3v1h-3zM26 4h2v1h-2zM29 4h1v1h-1zM32 4h8v1h-8zM42 4h5v1h-5zM50 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM19 5h1v1h-1zM21 5h1v1h-1zM25 5h1v1h-1zM27 5h2v1h-2zM30 5h1v1h-1zM32 5h3v1h-3zM40 5h2v1h-2zM43 5h5v1h-5zM50 5h1v1h-1zM56 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM15 6h1v1h-1zM19 6h5v1h-5zM29 6h4v1h-4zM34 6h1v1h-1zM36 6h2v1h-2zM39 6h3v1h-3zM44 6h2v1h-2zM47 6h1v1h-1zM50 6h1v1h-1zM52 6h3v1h-3zM56 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h2v1h-2zM16 7h1v1h-1zM18 7h1v1h-1zM22 7h3v1h-3zM29 7h1v1h-1zM31 7h1v1h-1zM35 7h1v1h-1zM37 7h2v1h-2zM40 7h2v1h-2zM45 7h2v1h-2zM48 7h1v1h-1zM50 7h1v1h-1zM52 7h3v1h-3zM56 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h2v1h-2zM20 8h2v1h-2zM23 8h1v1h-1zM26 8h7v1h-7zM34 8h2v1h-2zM37 8h1v1h-1zM42 8h1v1h-1zM44 8h1v1h-1zM46 8h1v1h-1zM50 8h1v1h-1zM52 8h3v1h-3zM56 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h3v1h-3zM18 9h2v1h-2zM22 9h4v1h-4zM28 9h1v1h-1zM32 9h10v1h-10zM44 9h1v1h-1zM46 9h1v1h-1zM50 9h1v1h-1zM56 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h1v1h-1zM40 10h1v1h-1zM42 10h1v1h-1zM44 10h1v1h-1zM46 10h1v1h-1zM48 10h1v1h-1zM50 10h7v1h-7zM14 11h1v1h-1zM17 11h2v1h-2zM22 11h1v1h-1zM24 11h5v1h-5zM32 11h1v1h-1zM35 11h1v1h-1zM37 11h1v1h-1zM40 11h1v1h-1zM47 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h2v1h-2zM18 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h5v1h-5zM34 12h1v1h-1zM38 12h5v1h-5zM44 12h1v1h-1zM46 12h4v1h-4zM51 12h1v1h-1zM4 13h1v1h-1zM8 13h2v1h-2zM11 13h1v1h-1zM15 13h2v1h-2zM21 13h1v1h-1zM23 13h2v1h-2zM26 13h2v1h-2zM29 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM37 13h1v1h-1zM40 13h1v1h-1zM43 13h1v1h-1zM45 13h1v1h-1zM47 13h1v1h-1zM49 13h1v1h-1zM51 13h1v1h-1zM53 13h1v1h-1zM56 13h1v1h-1zM4 14h3v1h-3zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h5v1h-5zM25 14h1v1h-1zM28 14h4v1h-4zM33 14h1v1h-1zM35 14h4v1h-4zM40 14h2v1h-2zM43 14h1v1h-1zM45 14h1v1h-1zM47 14h4v1h-4zM52 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM13 15h2v1h-2zM18 15h1v1h-1zM20 15h3v1h-3zM24 15h1v1h-1zM26 15h2v1h-2zM29 15h6v1h-6zM39 15h2v1h-2zM42 15h4v1h-4zM47 15h3v1h-3zM51 15h2v1h-2zM54 15h2v1h-2zM5 16h1v1h-1zM7 16h2v1h-2zM10 16h2v1h-2zM14 16h2v1h-2zM17 16h5v1h-5zM25 16h2v1h-2zM28 16h2v1h-2zM36 16h1v1h-1zM40 16h5v1h-5zM46 16h2v1h-2zM49 16h2v1h-2zM52 16h1v1h-1zM56 16h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM19 17h6v1h-6zM26 17h2v1h-2zM29 17h3v1h-3zM34 17h1v1h-1zM37 17h2v1h-2zM44 17h1v1h-1zM50 17h2v1h-2zM5 18h3v1h-3zM10 18h2v1h-2zM14 18h3v1h-3zM21 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM29 18h6v1h-6zM37 18h1v1h-1zM40 18h1v1h-1zM42 18h1v1h-1zM44 18h2v1h-2zM52 18h1v1h-1zM56 18h1v1h-1zM5 19h1v1h-1zM11 19h3v1h-3zM16 19h3v1h-3zM22 19h2v1h-2zM25 19h1v1h-1zM27 19h1v1h-1zM32 19h1v1h-1zM34 19h1v1h-1zM36 19h2v1h-2zM39 19h2v1h-2zM44 19h1v1h-1zM47 19h3v1h-3zM51 19h1v1h-1zM53 19h1v1h-1zM56 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h4v1h-4zM13 20h1v1h-1zM16 20h1v1h-1zM18 20h3v1h-3zM22 20h4v1h-4zM29 20h1v1h-1zM35 20h3v1h-3zM39 20h4v1h-4zM51 20h2v1h-2zM4 21h2v1h-2zM7 21h2v1h-2zM13 21h3v1h-3zM17 21h1v1h-1zM20 21h1v1h-1zM22 21h2v1h-2zM25 21h1v1h-1zM30 21h1v1h-1zM32 21h2v1h-2zM35 21h1v1h-1zM37 21h1v1h-1zM39 21h1v1h-1zM42 21h1v1h-1zM48 21h2v1h-2zM51 21h1v1h-1zM53 21h1v1h-1zM55 21h1v1h-1zM7 22h1v1h-1zM9 22h6v1h-6zM19 22h4v1h-4zM24 22h1v1h-1zM26 22h1v1h-1zM29 22h2v1h-2zM32 22h2v1h-2zM36 22h3v1h-3zM40 22h1v1h-1zM42 22h1v1h-1zM44 22h2v1h-2zM49 22h1v1h-1zM52 22h5v1h-5zM5 23h3v1h-3zM11 23h4v1h-4zM17 23h2v1h-2zM20 23h1v1h-1zM24 23h1v1h-1zM26 23h1v1h-1zM29 23h1v1h-1zM31 23h4v1h-4zM36 23h1v1h-1zM38 23h8v1h-8zM47 23h2v1h-2zM52 23h2v1h-2zM6 24h1v1h-1zM8 24h4v1h-4zM15 24h1v1h-1zM17 24h2v1h-2zM20 24h2v1h-2zM24 24h1v1h-1zM26 24h3v1h-3zM34 24h2v1h-2zM40 24h1v1h-1zM42 24h2v1h-2zM45 24h4v1h-4zM51 24h2v1h-2zM56 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h2v1h-2zM14 25h1v1h-1zM19 25h2v1h-2zM24 25h1v1h-1zM30 25h1v1h-1zM37 25h1v1h-1zM40 25h1v1h-1zM42 25h4v1h-4zM47 25h1v1h-1zM52 25h1v1h-1zM56 25h1v1h-1zM4 26h1v1h-1zM8 26h5v1h-5zM16 26h1v1h-1zM18 26h1v1h-1zM22 26h2v1h-2zM25 26h1v1h-1zM27 26h4v1h-4zM38 26h8v1h-8zM47 26h1v1h-1zM52 26h2v1h-2zM7 27h3v1h-3zM12 27h4v1h-4zM20 27h1v1h-1zM23 27h1v1h-1zM30 27h1v1h-1zM34 27h2v1h-2zM38 27h2v1h-2zM41 27h3v1h-3zM48 27h3v1h-3zM52 27h4v1h-4zM8 28h5v1h-5zM17 28h1v1h-1zM22 28h1v1h-1zM24 28h14v1h-14zM40 28h1v1h-1zM43 28h2v1h-2zM46 28h8v1h-8zM56 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM12 29h3v1h-3zM17 29h1v1h-1zM19 29h5v1h-5zM25 29h1v1h-1zM27 29h2v1h-2zM32 29h2v1h-2zM35 29h2v1h-2zM38 29h1v1h-1zM41 29h1v1h-1zM44 29h2v1h-2zM47 29h2v1h-2zM52 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM16 30h1v1h-1zM18 30h3v1h-3zM22 30h1v1h-1zM25 30h4v1h-4zM30 30h1v1h-1zM32 30h1v1h-1zM38 30h5v1h-5zM44 30h3v1h-3zM48 30h1v1h-1zM50 30h1v1h-1zM52 30h1v1h-1zM55 30h2v1h-2zM4 31h1v1h-1zM7 31h2v1h-2zM12 31h1v1h-1zM14 31h2v1h-2zM17 31h2v1h-2zM22 31h1v1h-1zM25 31h1v1h-1zM27 31h2v1h-2zM32 31h2v1h-2zM35 31h1v1h-1zM37 31h1v1h-1zM41 31h2v1h-2zM44 31h1v1h-1zM47 31h2v1h-2zM52 31h2v1h-2zM55 31h2v1h-2zM5 32h8v1h-8zM15 32h1v1h-1zM23 32h1v1h-1zM27 32h8v1h-8zM39 32h2v1h-2zM42 32h1v1h-1zM47 32h6v1h-6zM55 32h2v1h-2zM6 33h4v1h-4zM13 33h3v1h-3zM21 33h1v1h-1zM23 33h2v1h-2zM26 33h1v1h-1zM28 33h1v1h-1zM30 33h2v1h-2zM35 33h1v1h-1zM37 33h1v1h-1zM39 33h1v1h-1zM42 33h2v1h-2zM47 33h1v1h-1zM49 33h1v1h-1zM51 33h1v1h-1zM53 33h2v1h-2zM56 33h1v1h-1zM5 34h2v1h-2zM9 34h4v1h-4zM14 34h1v1h-1zM16 34h1v1h-1zM20 34h1v1h-1zM26 34h1v1h-1zM30 34h1v1h-1zM32 34h2v1h-2zM35 34h1v1h-1zM37 34h1v1h-1zM40 34h1v1h-1zM44 34h2v1h-2zM50 34h1v1h-1zM53 34h2v1h-2zM56 34h1v1h-1zM5 35h3v1h-3zM11 35h2v1h-2zM15 35h3v1h-3zM19 35h2v1h-2zM22 35h1v1h-1zM24 35h2v1h-2zM27 35h1v1h-1zM29 35h1v1h-1zM32 35h2v1h-2zM35 35h4v1h-4zM40 35h4v1h-4zM46 35h2v1h-2zM51 35h1v1h-1zM53 35h1v1h-1zM56 35h1v1h-1zM8 36h3v1h-3zM13 36h2v1h-2zM16 36h1v1h-1zM18 36h1v1h-1zM20 36h4v1h-4zM25 36h4v1h-4zM31 36h1v1h-1zM34 36h1v1h-1zM39 36h2v1h-2zM42 36h3v1h-3zM50 36h1v1h-1zM54 36h1v1h-1zM4 37h6v1h-6zM13 37h1v1h-1zM17 37h5v1h-5zM23 37h3v1h-3zM31 37h1v1h-1zM33 37h1v1h-1zM37 37h1v1h-1zM39 37h1v1h-1zM41 37h1v1h-1zM43 37h2v1h-2zM48 37h1v1h-1zM51 37h1v1h-1zM53 37h1v1h-1zM4 38h4v1h-4zM10 38h1v1h-1zM12 38h2v1h-2zM18 38h9v1h-9zM28 38h3v1h-3zM33 38h2v1h-2zM36 38h3v1h-3zM40 38h1v1h-1zM47 38h1v1h-1zM53 38h3v1h-3zM4 39h2v1h-2zM7 39h3v1h-3zM11 39h3v1h-3zM16 39h1v1h-1zM20 39h2v1h-2zM26 39h3v1h-3zM30 39h1v1h-1zM36 39h1v1h-1zM38 39h1v1h-1zM40 39h1v1h-1zM42 39h1v1h-1zM44 39h2v1h-2zM48 39h1v1h-1zM50 39h1v1h-1zM53 39h3v1h-3zM4 40h1v1h-1zM8 40h3v1h-3zM14 40h1v1h-1zM17 40h2v1h-2zM21 40h2v1h-2zM24 40h4v1h-4zM30 40h3v1h-3zM34 40h3v1h-3zM39 40h4v1h-4zM44 40h3v1h-3zM49 40h1v1h-1zM51 40h1v1h-1zM53 40h1v1h-1zM55 40h2v1h-2zM4 41h1v1h-1zM8 41h1v1h-1zM13 41h1v1h-1zM16 41h1v1h-1zM20 41h1v1h-1zM22 41h2v1h-2zM26 41h1v1h-1zM29 41h2v1h-2zM32 41h1v1h-1zM36 41h1v1h-1zM41 41h1v1h-1zM43 41h3v1h-3zM50 41h2v1h-2zM53 41h4v1h-4zM4 42h1v1h-1zM10 42h1v1h-1zM12 42h4v1h-4zM17 42h5v1h-5zM23 42h1v1h-1zM25 42h1v1h-1zM27 42h1v1h-1zM29 42h2v1h-2zM33 42h1v1h-1zM38 42h2v1h-2zM44 42h1v1h-1zM47 42h1v1h-1zM49 42h4v1h-4zM55 42h2v1h-2zM5 43h1v1h-1zM7 43h2v1h-2zM11 43h2v1h-2zM15 43h1v1h-1zM18 43h1v1h-1zM23 43h6v1h-6zM34 43h3v1h-3zM38 43h4v1h-4zM45 43h2v1h-2zM48 43h4v1h-4zM5 44h3v1h-3zM10 44h1v1h-1zM12 44h2v1h-2zM17 44h4v1h-4zM23 44h1v1h-1zM25 44h2v1h-2zM29 44h2v1h-2zM32 44h1v1h-1zM34 44h1v1h-1zM36 44h1v1h-1zM38 44h3v1h-3zM42 44h1v1h-1zM46 44h2v1h-2zM52 44h3v1h-3zM4 45h1v1h-1zM8 45h2v1h-2zM11 45h2v1h-2zM15 45h1v1h-1zM17 45h5v1h-5zM23 45h3v1h-3zM27 45h1v1h-1zM32 45h1v1h-1zM40 45h3v1h-3zM45 45h1v1h-1zM47 45h1v1h-1zM50 45h2v1h-2zM53 45h2v1h-2zM56 45h1v1h-1zM4 46h2v1h-2zM7 46h6v1h-6zM15 46h1v1h-1zM17 46h3v1h-3zM24 46h1v1h-1zM26 46h1v1h-1zM30 46h2v1h-2zM35 46h2v1h-2zM39 46h1v1h-1zM41 46h2v1h-2zM44 46h1v1h-1zM46 46h1v1h-1zM50 46h4v1h-4zM56 46h1v1h-1zM5 47h2v1h-2zM12 47h2v1h-2zM15 47h1v1h-1zM17 47h1v1h-1zM19 47h1v1h-1zM22 47h1v1h-1zM24 47h1v1h-1zM29 47h1v1h-1zM32 47h2v1h-2zM36 47h4v1h-4zM43 47h2v1h-2zM46 47h2v1h-2zM51 47h2v1h-2zM55 47h2v1h-2zM7 48h1v1h-1zM10 48h1v1h-1zM13 48h1v1h-1zM15 48h2v1h-2zM18 48h1v1h-1zM22 48h1v1h-1zM24 48h9v1h-9zM34 48h2v1h-2zM38 48h1v1h-1zM42 48h4v1h-4zM48 48h7v1h-7zM56 48h1v1h-1zM12 49h1v1h-1zM14 49h1v1h-1zM18 49h1v1h-1zM20 49h4v1h-4zM27 49h2v1h-2zM32 49h2v1h-2zM35 49h2v1h-2zM39 49h3v1h-3zM44 49h1v1h-1zM46 49h3v1h-3zM52 49h2v1h-2zM55 49h2v1h-2zM4 50h7v1h-7zM17 50h3v1h-3zM21 50h1v1h-1zM23 50h2v1h-2zM28 50h1v1h-1zM30 50h1v1h-1zM32 50h2v1h-2zM35 50h2v1h-2zM38 50h2v1h-2zM41 50h1v1h-1zM46 50h1v1h-1zM48 50h1v1h-1zM50 50h1v1h-1zM52 50h4v1h-4zM4 51h1v1h-1zM10 51h1v1h-1zM12 51h1v1h-1zM15 51h2v1h-2zM18 51h1v1h-1zM20 51h1v1h-1zM22 51h1v1h-1zM24 51h1v1h-1zM27 51h2v1h-2zM32 51h1v1h-1zM36 51h2v1h-2zM44 51h1v1h-1zM47 51h2v1h-2zM52 51h3v1h-3zM4 52h1v1h-1zM6 52h3v1h-3zM10 52h1v1h-1zM14 52h2v1h-2zM17 52h1v1h-1zM23 52h2v1h-2zM26 52h9v1h-9zM36 52h1v1h-1zM39 52h2v1h-2zM42 52h1v1h-1zM44 52h1v1h-1zM46 52h1v1h-1zM48 52h6v1h-6zM56 52h1v1h-1zM4 53h1v1h-1zM6 53h3v1h-3zM10 53h1v1h-1zM12 53h2v1h-2zM17 53h3v1h-3zM23 53h2v1h-2zM26 53h4v1h-4zM32 53h1v1h-1zM35 53h1v1h-1zM38 53h1v1h-1zM41 53h1v1h-1zM43 53h3v1h-3zM52 53h1v1h-1zM56 53h1v1h-1zM4 54h1v1h-1zM6 54h3v1h-3zM10 54h1v1h-1zM14 54h3v1h-3zM18 54h2v1h-2zM22 54h1v1h-1zM24 54h1v1h-1zM26 54h1v1h-1zM34 54h1v1h-1zM38 54h2v1h-2zM42 54h3v1h-3zM47 54h1v1h-1zM49 54h1v1h-1zM51 54h4v1h-4zM4 55h1v1h-1zM10 55h1v1h-1zM16 55h2v1h-2zM19 55h4v1h-4zM24 55h2v1h-2zM27 55h1v1h-1zM31 55h1v1h-1zM34 55h1v1h-1zM36 55h2v1h-2zM40 55h2v1h-2zM44 55h1v1h-1zM47 55h1v1h-1zM49 55h1v1h-1zM55 55h1v1h-1zM4 56h7v1h-7zM12 56h2v1h-2zM18 56h3v1h-3zM22 56h2v1h-2zM25 56h1v1h-1zM27 56h3v1h-3zM31 56h2v1h-2zM35 56h3v1h-3zM40 56h4v1h-4zM45 56h1v1h-1zM47 56h6v1h-6zM55 56h1v1h-1z" fill="#000"/></svg>`;
+/* QR do Pix livre: mesma matriz verificada do Entrelinhas/Utilie. */
+const QR_PIX_SVG=`<svg viewBox="-4 -4 53 53" role="img" aria-label="QR code Pix de valor livre para jeansacramentograciliano@gmail.com" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect x="-4" y="-4" width="53" height="53" fill="#fff"/><path d="M0 0h7v1h-7zM9 0h3v1h-3zM17 0h1v1h-1zM25 0h1v1h-1zM29 0h4v1h-4zM36 0h1v1h-1zM38 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h4v1h-4zM17 1h1v1h-1zM19 1h3v1h-3zM23 1h2v1h-2zM26 1h1v1h-1zM33 1h1v1h-1zM35 1h1v1h-1zM38 1h1v1h-1zM44 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h1v1h-1zM14 2h1v1h-1zM18 2h2v1h-2zM23 2h5v1h-5zM30 2h1v1h-1zM32 2h2v1h-2zM35 2h1v1h-1zM38 2h1v1h-1zM40 2h3v1h-3zM44 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h3v1h-3zM15 3h4v1h-4zM20 3h2v1h-2zM23 3h2v1h-2zM26 3h1v1h-1zM30 3h1v1h-1zM33 3h1v1h-1zM35 3h2v1h-2zM38 3h1v1h-1zM40 3h3v1h-3zM44 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM12 4h1v1h-1zM14 4h2v1h-2zM19 4h7v1h-7zM29 4h4v1h-4zM34 4h3v1h-3zM38 4h1v1h-1zM40 4h3v1h-3zM44 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h3v1h-3zM12 5h2v1h-2zM15 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM27 5h1v1h-1zM29 5h2v1h-2zM38 5h1v1h-1zM44 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM38 6h7v1h-7zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h3v1h-3zM24 7h1v1h-1zM27 7h2v1h-2zM30 7h1v1h-1zM32 7h2v1h-2zM36 7h1v1h-1zM0 8h5v1h-5zM6 8h4v1h-4zM12 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h6v1h-6zM31 8h1v1h-1zM35 8h1v1h-1zM37 8h1v1h-1zM39 8h1v1h-1zM41 8h1v1h-1zM43 8h1v1h-1zM1 9h3v1h-3zM5 9h1v1h-1zM9 9h1v1h-1zM11 9h5v1h-5zM17 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h2v1h-2zM27 9h2v1h-2zM30 9h1v1h-1zM32 9h2v1h-2zM36 9h1v1h-1zM41 9h4v1h-4zM1 10h1v1h-1zM6 10h3v1h-3zM11 10h2v1h-2zM15 10h1v1h-1zM19 10h6v1h-6zM26 10h3v1h-3zM34 10h1v1h-1zM36 10h4v1h-4zM41 10h2v1h-2zM0 11h3v1h-3zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h4v1h-4zM17 11h2v1h-2zM25 11h3v1h-3zM30 11h2v1h-2zM33 11h1v1h-1zM36 11h1v1h-1zM38 11h1v1h-1zM40 11h1v1h-1zM42 11h1v1h-1zM0 12h2v1h-2zM3 12h2v1h-2zM6 12h1v1h-1zM8 12h2v1h-2zM11 12h1v1h-1zM13 12h1v1h-1zM15 12h4v1h-4zM22 12h2v1h-2zM25 12h2v1h-2zM29 12h1v1h-1zM31 12h1v1h-1zM33 12h3v1h-3zM39 12h1v1h-1zM41 12h1v1h-1zM0 13h1v1h-1zM4 13h2v1h-2zM7 13h2v1h-2zM10 13h2v1h-2zM14 13h1v1h-1zM30 13h1v1h-1zM36 13h1v1h-1zM42 13h3v1h-3zM0 14h1v1h-1zM6 14h3v1h-3zM10 14h1v1h-1zM12 14h2v1h-2zM17 14h2v1h-2zM20 14h1v1h-1zM23 14h6v1h-6zM33 14h1v1h-1zM35 14h4v1h-4zM0 15h2v1h-2zM3 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM15 15h5v1h-5zM23 15h7v1h-7zM32 15h1v1h-1zM40 15h1v1h-1zM42 15h1v1h-1zM1 16h2v1h-2zM4 16h6v1h-6zM12 16h2v1h-2zM16 16h1v1h-1zM18 16h4v1h-4zM23 16h1v1h-1zM26 16h1v1h-1zM31 16h1v1h-1zM33 16h1v1h-1zM35 16h1v1h-1zM37 16h1v1h-1zM39 16h1v1h-1zM41 16h1v1h-1zM2 17h2v1h-2zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h4v1h-4zM15 17h1v1h-1zM17 17h1v1h-1zM24 17h2v1h-2zM27 17h1v1h-1zM29 17h2v1h-2zM32 17h1v1h-1zM36 17h1v1h-1zM39 17h2v1h-2zM42 17h3v1h-3zM1 18h4v1h-4zM6 18h2v1h-2zM11 18h1v1h-1zM13 18h2v1h-2zM16 18h1v1h-1zM18 18h4v1h-4zM23 18h4v1h-4zM29 18h1v1h-1zM31 18h4v1h-4zM36 18h4v1h-4zM41 18h1v1h-1zM1 19h5v1h-5zM8 19h1v1h-1zM11 19h1v1h-1zM13 19h3v1h-3zM17 19h2v1h-2zM23 19h3v1h-3zM27 19h1v1h-1zM30 19h1v1h-1zM32 19h3v1h-3zM36 19h1v1h-1zM40 19h1v1h-1zM42 19h1v1h-1zM2 20h1v1h-1zM4 20h10v1h-10zM15 20h4v1h-4zM20 20h5v1h-5zM26 20h1v1h-1zM30 20h1v1h-1zM33 20h9v1h-9zM1 21h1v1h-1zM4 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM19 21h2v1h-2zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h3v1h-3zM35 21h2v1h-2zM40 21h1v1h-1zM42 21h3v1h-3zM2 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h2v1h-2zM11 22h1v1h-1zM13 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h3v1h-3zM28 22h1v1h-1zM30 22h2v1h-2zM33 22h1v1h-1zM36 22h1v1h-1zM38 22h1v1h-1zM40 22h1v1h-1zM42 22h1v1h-1zM2 23h3v1h-3zM8 23h2v1h-2zM11 23h3v1h-3zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM32 23h2v1h-2zM36 23h1v1h-1zM40 23h1v1h-1zM42 23h1v1h-1zM0 24h3v1h-3zM4 24h6v1h-6zM11 24h2v1h-2zM16 24h1v1h-1zM18 24h1v1h-1zM20 24h8v1h-8zM30 24h1v1h-1zM33 24h9v1h-9zM2 25h2v1h-2zM5 25h1v1h-1zM9 25h1v1h-1zM12 25h4v1h-4zM17 25h1v1h-1zM19 25h4v1h-4zM24 25h2v1h-2zM28 25h3v1h-3zM32 25h1v1h-1zM39 25h1v1h-1zM42 25h3v1h-3zM0 26h2v1h-2zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h8v1h-8zM20 26h3v1h-3zM26 26h2v1h-2zM31 26h1v1h-1zM34 26h1v1h-1zM39 26h2v1h-2zM42 26h1v1h-1zM2 27h4v1h-4zM12 27h2v1h-2zM23 27h2v1h-2zM27 27h1v1h-1zM29 27h2v1h-2zM35 27h4v1h-4zM42 27h1v1h-1zM4 28h1v1h-1zM6 28h2v1h-2zM9 28h1v1h-1zM11 28h1v1h-1zM15 28h4v1h-4zM20 28h1v1h-1zM23 28h2v1h-2zM29 28h1v1h-1zM31 28h1v1h-1zM36 28h1v1h-1zM40 28h2v1h-2zM4 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM12 29h3v1h-3zM19 29h1v1h-1zM21 29h1v1h-1zM24 29h1v1h-1zM29 29h2v1h-2zM35 29h1v1h-1zM38 29h2v1h-2zM42 29h3v1h-3zM4 30h4v1h-4zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM18 30h1v1h-1zM22 30h1v1h-1zM24 30h8v1h-8zM33 30h1v1h-1zM39 30h1v1h-1zM41 30h2v1h-2zM2 31h4v1h-4zM8 31h2v1h-2zM11 31h3v1h-3zM16 31h2v1h-2zM19 31h2v1h-2zM22 31h3v1h-3zM28 31h1v1h-1zM31 31h3v1h-3zM35 31h5v1h-5zM42 31h1v1h-1zM0 32h1v1h-1zM2 32h5v1h-5zM8 32h1v1h-1zM12 32h1v1h-1zM16 32h1v1h-1zM18 32h1v1h-1zM23 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM29 32h3v1h-3zM33 32h2v1h-2zM36 32h1v1h-1zM40 32h2v1h-2zM0 33h1v1h-1zM2 33h1v1h-1zM5 33h1v1h-1zM9 33h3v1h-3zM15 33h1v1h-1zM19 33h4v1h-4zM24 33h2v1h-2zM29 33h5v1h-5zM35 33h2v1h-2zM38 33h2v1h-2zM42 33h3v1h-3zM4 34h1v1h-1zM6 34h5v1h-5zM13 34h1v1h-1zM15 34h3v1h-3zM21 34h1v1h-1zM26 34h2v1h-2zM29 34h1v1h-1zM31 34h4v1h-4zM37 34h1v1h-1zM39 34h1v1h-1zM41 34h1v1h-1zM1 35h4v1h-4zM9 35h3v1h-3zM13 35h1v1h-1zM15 35h3v1h-3zM19 35h1v1h-1zM23 35h2v1h-2zM27 35h1v1h-1zM30 35h1v1h-1zM33 35h1v1h-1zM35 35h2v1h-2zM39 35h2v1h-2zM42 35h1v1h-1zM44 35h1v1h-1zM0 36h1v1h-1zM3 36h2v1h-2zM6 36h1v1h-1zM9 36h3v1h-3zM15 36h4v1h-4zM20 36h5v1h-5zM31 36h1v1h-1zM36 36h6v1h-6zM43 36h1v1h-1zM8 37h2v1h-2zM12 37h3v1h-3zM18 37h3v1h-3zM24 37h1v1h-1zM28 37h3v1h-3zM35 37h2v1h-2zM40 37h1v1h-1zM42 37h3v1h-3zM0 38h7v1h-7zM8 38h1v1h-1zM12 38h3v1h-3zM16 38h1v1h-1zM19 38h2v1h-2zM22 38h1v1h-1zM24 38h4v1h-4zM30 38h1v1h-1zM33 38h1v1h-1zM36 38h1v1h-1zM38 38h1v1h-1zM40 38h1v1h-1zM42 38h1v1h-1zM0 39h1v1h-1zM6 39h1v1h-1zM12 39h1v1h-1zM14 39h1v1h-1zM20 39h1v1h-1zM24 39h1v1h-1zM28 39h1v1h-1zM32 39h1v1h-1zM34 39h3v1h-3zM40 39h1v1h-1zM42 39h1v1h-1zM0 40h1v1h-1zM2 40h3v1h-3zM6 40h1v1h-1zM8 40h1v1h-1zM10 40h7v1h-7zM18 40h1v1h-1zM20 40h8v1h-8zM30 40h2v1h-2zM33 40h2v1h-2zM36 40h6v1h-6zM0 41h1v1h-1zM2 41h3v1h-3zM6 41h1v1h-1zM8 41h1v1h-1zM12 41h1v1h-1zM15 41h1v1h-1zM19 41h2v1h-2zM25 41h1v1h-1zM27 41h1v1h-1zM30 41h3v1h-3zM35 41h3v1h-3zM40 41h1v1h-1zM43 41h1v1h-1zM0 42h1v1h-1zM2 42h3v1h-3zM6 42h1v1h-1zM8 42h1v1h-1zM11 42h2v1h-2zM15 42h2v1h-2zM18 42h1v1h-1zM24 42h4v1h-4zM29 42h1v1h-1zM31 42h1v1h-1zM33 42h4v1h-4zM38 42h2v1h-2zM41 42h2v1h-2zM44 42h1v1h-1zM0 43h1v1h-1zM6 43h1v1h-1zM8 43h1v1h-1zM10 43h1v1h-1zM12 43h1v1h-1zM14 43h3v1h-3zM18 43h3v1h-3zM24 43h1v1h-1zM26 43h2v1h-2zM30 43h1v1h-1zM32 43h1v1h-1zM34 43h1v1h-1zM42 43h1v1h-1zM0 44h7v1h-7zM8 44h1v1h-1zM11 44h1v1h-1zM15 44h5v1h-5zM22 44h3v1h-3zM29 44h2v1h-2zM33 44h2v1h-2zM36 44h4v1h-4zM41 44h1v1h-1zM43 44h1v1h-1z" fill="#14201d"/></svg>`;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -828,6 +808,8 @@ const ICONES={
  casa:I('<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/>'),
  play:I('<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>'),
  camera:I('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>'),
+ coracao:I('<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>'),
+ usuario:I('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>'),
  musica:I('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>')
 };
 const CORES_PASTA=[
@@ -892,37 +874,50 @@ async function httpJson(metodo,url,corpo,cabecalhos){
    A config publica e injetada na publicacao; a seguranca esta nas regras. */
 const FB={apiKey:"AIzaSyA5UMjlxBfUOr6LigKf-JszklSJ1cA8plY",projectId:"salvar-posts"};
 let AUTH={uid:null,email:"",nome:"",emailVerified:false,idToken:null,refreshToken:null,
- tokenExp:0,trialUntil:null,paidUntil:null,disabled:false,subExists:false,planKnown:false,
- trialBlocked:false,sync:"idle",dirty:false,syncTimer:null,adminSubs:null,adminBusy:false,temSenha:true};
+ tokenExp:0,sync:"idle",dirty:false,syncTimer:null,temSenha:true};
+/* Login e preferencia: sem conta, tudo fica em sp-local neste aparelho;
+   com conta, sincroniza. localTocado marca que a pessoa ja usou sem
+   conta (pastas iniciais intocadas nao se juntam a conta). */
+let localTocado=false,localOrigemUid=null,localPreservado=false;
 let banco={nome:"",posts:[],folders:[],donoImportado:false};
 const lsGet=k=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}};
 const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const cacheKey=()=>"sp-cache-"+AUTH.uid;
-function saveCache(){
- if(!AUTH.uid)return;
- lsSet(cacheKey(),{nome:banco.nome,email:AUTH.email,emailVerified:AUTH.emailVerified,
-  trialUntil:AUTH.trialUntil,paidUntil:AUTH.paidUntil,disabled:AUTH.disabled,
-  subExists:AUTH.subExists,trialBlocked:AUTH.trialBlocked,dirty:AUTH.dirty,
-  posts:banco.posts,folders:banco.folders,donoImportado:banco.donoImportado});
+const cacheKey=()=>AUTH.uid?"sp-cache-"+AUTH.uid:"sp-local";
+function dadosBanco(){
+ return{nome:banco.nome,posts:banco.posts,folders:banco.folders,
+  donoImportado:banco.donoImportado};
 }
-function loadCache(){
- const c=lsGet(cacheKey());if(!c)return false;
+function saveCache(){
+ if(AUTH.uid)lsSet(cacheKey(),Object.assign(dadosBanco(),
+  {email:AUTH.email,emailVerified:AUTH.emailVerified,dirty:AUTH.dirty}));
+ else lsSet("sp-local",Object.assign(dadosBanco(),
+  {tocado:localTocado,origemUid:localOrigemUid}));
+}
+function aplicarCache(c){
  banco.nome=c.nome||"";banco.posts=Array.isArray(c.posts)?c.posts:[];
  banco.folders=Array.isArray(c.folders)&&c.folders.length?c.folders:pastasIniciais();
  banco.donoImportado=!!c.donoImportado;
+}
+function loadCache(){
+ const c=lsGet(cacheKey());if(!c)return false;
+ aplicarCache(c);
  AUTH.email=c.email||AUTH.email;AUTH.emailVerified=!!c.emailVerified;
- AUTH.trialUntil=c.trialUntil||null;AUTH.paidUntil=c.paidUntil||null;
- AUTH.disabled=!!c.disabled;AUTH.subExists=!!c.subExists;
- AUTH.trialBlocked=!!c.trialBlocked;AUTH.dirty=!!c.dirty;
- if(AUTH.trialUntil||AUTH.paidUntil||AUTH.subExists)AUTH.planKnown=true;
+ AUTH.dirty=!!c.dirty;
  return true;
 }
-function salvar(){AUTH.dirty=true;saveCache();agendarSync();atualizarSubTopo()}
-const ehDonoVerificado=()=>ehDono(AUTH.email)&&AUTH.emailVerified;
-function acesso(){
- return acessoPuro({donoVerificado:ehDonoVerificado(),disabled:AUTH.disabled,
-  trialUntil:AUTH.trialUntil,paidUntil:AUTH.paidUntil,trialBlocked:AUTH.trialBlocked},Date.now());
+function loadLocal(){
+ const c=lsGet("sp-local");if(!c)return false;
+ aplicarCache(c);
+ localTocado=!!c.tocado;localOrigemUid=c.origemUid||null;
+ return true;
 }
+function salvar(){
+ if(!AUTH.uid)localTocado=true;
+ AUTH.dirty=true;saveCache();
+ if(AUTH.uid)agendarSync();
+ atualizarSubTopo();
+}
+const ehDonoVerificado=()=>ehDono(AUTH.email)&&AUTH.emailVerified;
 function erroApi(dados,status){
  const codigo=String((dados&&dados.error&&(dados.error.message||dados.error.status))||"").split(" ")[0];
  const mapa={
@@ -1027,125 +1022,8 @@ async function getDoc(caminho){
  try{return decDoc(await fsFetch("GET",caminho))}
  catch(e){if(e.status===404)return null;throw e}
 }
-async function listDocs(caminho){
- const todos=[];let token=null;
- do{
-  const q="?pageSize=1000"+(token?"&pageToken="+encodeURIComponent(token):"");
-  const d=await fsFetch("GET",caminho+q);
-  (d.documents||[]).forEach(doc=>todos.push(decDoc(doc)));
-  token=d.nextPageToken||null;
- }while(token);
- return todos;
-}
 const userPath=()=>"/users/"+encodeURIComponent(AUTH.uid);
 
-async function conferirAssinatura(){
- const sub=await getDoc("/subscriptions/"+encodeURIComponent(AUTH.uid));
- AUTH.subExists=!!sub;
- AUTH.paidUntil=sub&&typeof sub.paidUntil==="number"?sub.paidUntil:null;
- AUTH.trialUntil=sub&&typeof sub.trialUntil==="number"?sub.trialUntil:null;
- AUTH.disabled=!!(sub&&sub.disabled);
- AUTH.trialBlocked=!!(sub&&sub.trialBlocked);
- AUTH.planKnown=true;saveCache();
- return acesso().ok;
-}
-/* ===== Anti-abuso: teste gratis UMA vez por aparelho =====
-   APK: ponte devolve SO o SHA-256 com sal salvar-posts-trial-android-v1
-   do ANDROID_ID + pacote. Site: ID de instalacao + impressao leve, sal
-   salvar-posts-trial-web-v1, tambem so em hash (mais fraco: limpar o
-   navegador troca o codigo — limite honesto no README). */
-let aparelhoPromise=null;
-function sha256Hex(texto){
- if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
-  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(texto))
-   .then(buf=>Array.from(new Uint8Array(buf),b=>("0"+b.toString(16)).slice(-2)).join(""));
- }
- let saida="",semente=String(texto);
- while(saida.length<64){
-  let h1=0x811c9dc5,h2=0x01000193;
-  for(let i=0;i<semente.length;i++){
-   h1=Math.imul(h1^semente.charCodeAt(i),0x01000193)>>>0;
-   h2=Math.imul(h2+semente.charCodeAt(i),31)>>>0;
-  }
-  saida+=("0000000"+h1.toString(16)).slice(-8)+("0000000"+h2.toString(16)).slice(-8);
-  semente=semente+":"+saida;
- }
- return Promise.resolve(saida.slice(0,64));
-}
-function idInstalacao(){
- let id=lsGet("sp-installation-id");
- if(!id||typeof id!=="string"){
-  try{id=crypto.randomUUID()}catch(e){
-   id="inst-"+Date.now()+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
-  }
-  lsSet("sp-installation-id",id);
- }
- return id;
-}
-function identidadeAparelho(){
- if(aparelhoPromise)return aparelhoPromise;
- aparelhoPromise=Promise.resolve().then(()=>{
-  const p=ponte();
-  if(p&&typeof p.deviceHash==="function"){
-   let h="";try{h=String(p.deviceHash()||"")}catch(e){h=""}
-   if(/^[a-f0-9]{64}$/.test(h))return{hash:h,source:"android"};
-  }
-  const nav=navigator||{},tela=screen||{};
-  let fuso="";try{fuso=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
-  const impressao=[idInstalacao(),nav.userAgent||"",nav.language||"",
-   nav.platform||"",tela.width||"",tela.height||"",fuso,
-   nav.hardwareConcurrency||""].join("|");
-  return sha256Hex("salvar-posts-trial-web-v1|"+impressao)
-   .then(hash=>({hash,source:"web"}));
- });
- return aparelhoPromise;
-}
-const aparelhoPath=hash=>"/deviceTrials/"+encodeURIComponent(hash);
-async function estadoAparelho(id){
- try{
-  const reg=await getDoc(aparelhoPath(id.hash));
-  if(!reg)return"absent";
-  return reg.uid===AUTH.uid?"mine":"other";
- }catch(e){
-  if(e.status===403)return"other";
-  throw e;
- }
-}
-async function registrarAparelho(id){
- await patchDoc(aparelhoPath(id.hash),
-  {uid:AUTH.uid,source:id.source,createdAt:new Date()});
-}
-async function registrarAparelhoExistente(){
- if(ehDonoVerificado())return;
- try{
-  const id=await identidadeAparelho();
-  if(await estadoAparelho(id)==="absent")await registrarAparelho(id);
- }catch(e){/* nunca corta o acesso atual */}
-}
-async function garantirTeste(){
- if(AUTH.subExists||ehDonoVerificado())return false;
- const id=await identidadeAparelho();
- let estado=await estadoAparelho(id);
- if(estado==="absent"){
-  try{await registrarAparelho(id);estado="mine"}
-  catch(e){
-   const sub=await getDoc("/subscriptions/"+encodeURIComponent(AUTH.uid));
-   if(sub){AUTH.subExists=true;await conferirAssinatura();return acesso().ok}
-   estado=await estadoAparelho(id);
-   if(estado==="absent")throw e;
-  }
- }
- if(estado==="other"){
-  await patchDoc("/subscriptions/"+encodeURIComponent(AUTH.uid),
-   {email:AUTH.email||"",deviceHash:id.hash,trialBlocked:true});
-  AUTH.subExists=true;AUTH.trialBlocked=true;saveCache();return false;
- }
- const ate=new Date(Date.now()+7*DIA_MS-60000);
- await patchDoc("/subscriptions/"+encodeURIComponent(AUTH.uid),
-  {trialUntil:ate,email:AUTH.email||"",deviceHash:id.hash});
- AUTH.subExists=true;AUTH.trialUntil=ate.getTime();AUTH.trialBlocked=false;
- saveCache();return true;
-}
 /* ===== Dados: blob postsJson/foldersJson em users/{uid}/data/app =====
    foldersJson guarda {folders:[...],donoImportado:bool} (aceita array
    antigo na leitura). Snapshots de capa (imageData) tem teto por imagem;
@@ -1172,31 +1050,31 @@ function agendarSync(){
 }
 async function processarSync(){
  if(!AUTH.uid||!AUTH.dirty)return;
- if(!acesso().ok){atualizarSubTopo();return}
  AUTH.sync="syncing";atualizarSubTopo();
  try{
   await enviarDados();
   AUTH.dirty=false;AUTH.sync="idle";saveCache();atualizarSubTopo();
  }catch(e){
+  /* Sem rede ou recusado: nada se apaga — fica guardado neste aparelho
+     e tenta de novo ao voltar a ligacao ou ao tocar em sincronizar. */
   AUTH.sync=e.offline?"offline":"error";saveCache();atualizarSubTopo();
-  if(e.status===403){
-   try{const ok=await conferirAssinatura();if(!ok)mostrarPausado()}catch(_){}
-  }
  }
 }
-function aplicarDados(dados){
- try{banco.posts=JSON.parse(dados.postsJson||"[]")}catch(e){banco.posts=[]}
- if(!Array.isArray(banco.posts))banco.posts=[];
+function parseDados(dados){
+ const saida={posts:[],folders:[],donoImportado:false};
+ try{saida.posts=JSON.parse(dados.postsJson||"[]")}catch(e){saida.posts=[]}
+ if(!Array.isArray(saida.posts))saida.posts=[];
  try{
   const f=JSON.parse(dados.foldersJson||"[]");
-  if(Array.isArray(f)){banco.folders=f;banco.donoImportado=false}
-  else{banco.folders=f.folders||[];banco.donoImportado=!!f.donoImportado}
- }catch(e){banco.folders=[];banco.donoImportado=false}
- if(!banco.folders.length)banco.folders=pastasIniciais();
+  if(Array.isArray(f)){saida.folders=f}
+  else{saida.folders=f.folders||[];saida.donoImportado=!!f.donoImportado}
+ }catch(e){saida.folders=[]}
+ if(!saida.folders.length)saida.folders=pastasIniciais();
+ return saida;
 }
 /* Importacao do dono (so conta verificada do Jean, uma vez, idempotente
    por URL e pelo marcador donoImportado — apagar depois nao reimporta).
-   Compradores nunca veem estes posts: comecam vazios. */
+   So a conta do Jean ve estes posts. */
 const POSTS_DO_DONO=[
  {url:"https://www.instagram.com/p/DPG5yhljio3/",title:"Post no Instagram",folder:"Vídeos"},
  {url:"https://youtu.be/3UZTtywtRes",title:"Vídeo no YouTube",folder:"Vídeos"},
@@ -1216,20 +1094,20 @@ function importarPostsDoDono(){
  return true;
 }
 async function carregarConta(){
- /* Posts guardados sem conta (fase gratis 2.0) juntam-se aos da
-    conta quando o acesso estiver ativo, sem apagar nada. Se vieram
-    de OUTRA conta neste aparelho, pergunta antes. Acesso pausado:
-    a copia local fica intacta neste aparelho. */
+ /* Posts guardados sem conta juntam-se aos da conta, sem apagar nada.
+    Se vieram de OUTRA conta neste aparelho, pergunta antes. */
  const local=lsGet("sp-local");
  let juntarLocal=!!(local&&local.tocado&&
   ((local.posts||[]).length||(local.folders||[]).length));
  if(juntarLocal&&local.origemUid&&local.origemUid!==AUTH.uid){
-  const okJuntar=await confirmarNaFolha("Juntar posts deste aparelho?",
+  const ok=await confirmarNaFolha("Juntar posts deste aparelho?",
    "Há posts guardados neste aparelho de outra conta. Juntar com os desta conta, sem apagar nada?",
    "Juntar");
-  if(!okJuntar)juntarLocal=false;
+  if(!ok){juntarLocal=false;localPreservado=true}
  }
  const tinhaCache=loadCache();
+ const cacheDirty=AUTH.dirty;
+ const cacheDados=JSON.parse(JSON.stringify(dadosBanco()));
  try{
   await consultarUsuario();
   let perfil=await getDoc(userPath());
@@ -1237,65 +1115,62 @@ async function carregarConta(){
    perfil={name:AUTH.nome||"",email:AUTH.email,createdAt:new Date().toISOString()};
    await patchDoc(userPath(),perfil);
   }
-  banco.nome=perfil.name||AUTH.nome||banco.nome||"Você";
-  AUTH.nome=banco.nome;
-  let ok=await conferirAssinatura();
-  if(!ok&&!AUTH.subExists&&!ehDonoVerificado()){
-   await garantirTeste();ok=await conferirAssinatura();
-  }
-  if(ok)registrarAparelhoExistente();
-  if(!ok){saveCache();mostrarPausado();return}
-  if(AUTH.dirty&&tinhaCache&&!juntarLocal){
-   await processarSync();
-  }else{
-   const cacheDados=(AUTH.dirty&&tinhaCache)
-    ?JSON.parse(JSON.stringify({posts:banco.posts,folders:banco.folders,
-      donoImportado:banco.donoImportado})):null;
-   const dados=await getDoc(userPath()+"/data/app");
-   if(!dados){
-    banco.posts=[];banco.folders=pastasIniciais();banco.donoImportado=false;
-   }else{
-    aplicarDados(dados);
-   }
-   if(cacheDados){
-    const juntoCache=juntarDados(
-     {posts:banco.posts,folders:banco.folders,donoImportado:banco.donoImportado},
-     cacheDados);
-    banco.posts=juntoCache.posts;banco.folders=juntoCache.folders;
-    banco.donoImportado=juntoCache.donoImportado;
-   }
-   let juntou=false;
-   if(juntarLocal){
-    const junto=juntarDados(
-     {posts:banco.posts,folders:banco.folders,donoImportado:banco.donoImportado},
-     {posts:local.posts||[],folders:local.folders||[],
-      donoImportado:!!local.donoImportado});
-    banco.posts=junto.posts;banco.folders=junto.folders;
-    banco.donoImportado=junto.donoImportado;juntou=true;
-   }
-   const importou=importarPostsDoDono();
-   if(juntou||importou||!dados||cacheDados){AUTH.dirty=true;saveCache();await processarSync()}
-   else{AUTH.dirty=false;AUTH.sync="idle";saveCache()}
-   /* So limpa a copia sem conta depois de sincronizar de verdade. */
-   if(juntou&&!AUTH.dirty)lsSet("sp-local",null);
-  }
+  const nome=perfil.name||AUTH.nome||banco.nome||"Você";
+  const dados=await getDoc(userPath()+"/data/app");
+  let base=dados?parseDados(dados)
+   :{posts:[],folders:pastasIniciais(),donoImportado:false};
+  /* Alteracoes ainda nao sincronizadas deste aparelho juntam-se as da
+     nuvem (nunca sobrescrevem apagando o que veio de outro aparelho). */
+  if(cacheDirty&&tinhaCache)base=juntarDados(base,cacheDados);
+  if(juntarLocal)base=juntarDados(base,
+   {posts:local.posts||[],folders:local.folders||[],
+    donoImportado:!!local.donoImportado});
+  banco={nome,posts:base.posts,folders:base.folders,
+   donoImportado:base.donoImportado};
+  AUTH.nome=nome;
+  const importou=importarPostsDoDono();
+  const precisaEnviar=!dados||cacheDirty||juntarLocal||importou;
+  AUTH.dirty=precisaEnviar;AUTH.sync="idle";saveCache();
   entrarNoApp();
+  if(precisaEnviar){
+   await processarSync();
+   /* So limpa a copia sem conta depois de sincronizar de verdade. */
+   if(juntarLocal&&!AUTH.dirty){
+    lsSet("sp-local",null);localTocado=false;localOrigemUid=null;
+   }
+  }
   completarPreviewsPendentes();
  }catch(e){
-  if(tinhaCache&&acesso().ok){AUTH.sync="offline";entrarNoApp();return}
-  if(AUTH.uid&&AUTH.planKnown&&!acesso().ok){mostrarPausado();return}
-  mostrarEntrada();
-  erroEntrada(e.offline
-   ?"Sem conexão e sem dados guardados neste aparelho. Conecte-se para entrar."
-   :(e.message||"Algo deu errado. Tente de novo."));
+  if(e.status===400||e.status===401){
+   /* Sessao invalida/expirada: volta ao modo sem conta, sem perder
+      o que esta guardado neste aparelho. */
+   lsSet("sp-session",null);
+   AUTH.uid=null;AUTH.idToken=null;AUTH.refreshToken=null;
+   if(!loadLocal()&&!tinhaCache)banco.folders=pastasIniciais();
+   entrarNoApp();
+   toast("Sua sessão expirou — posts guardados neste aparelho");
+   return;
+  }
+  /* Sem rede/recusado: usa o que esta neste aparelho e tenta depois. */
+  if(!tinhaCache&&local&&local.tocado)loadLocal();
+  if(!banco.folders.length)banco.folders=pastasIniciais();
+  AUTH.sync=e.offline?"offline":"error";AUTH.dirty=true;
+  entrarNoApp();
+  toast(e.offline?"Sem conexão — usando os posts deste aparelho"
+   :"Não deu para sincronizar agora — posts guardados neste aparelho");
  }
 }
 async function restaurarSessao(){
+ const temLocal=loadLocal();
  const sessao=lsGet("sp-session");
- if(!sessao||!sessao.refreshToken){mostrarEntrada();return}
+ if(!sessao||!sessao.refreshToken){
+  if(!temLocal){banco.folders=pastasIniciais();saveCache()}
+  entrarNoApp();return;
+ }
  AUTH.uid=sessao.uid;AUTH.email=sessao.email||"";AUTH.refreshToken=sessao.refreshToken;
- loadCache();
- if(acesso().ok)entrarNoApp();
+ const tinhaCache=loadCache();
+ if(!tinhaCache&&!temLocal)banco.folders=pastasIniciais();
+ entrarNoApp();
  await carregarConta();
 }
 addEventListener("online",()=>{if(AUTH.uid)processarSync()});
@@ -1490,7 +1365,7 @@ async function completarPreview(post,forcar){
 }
 let completandoPendentes=false;
 async function completarPreviewsPendentes(){
- if(completandoPendentes||!acesso().ok)return;
+ if(completandoPendentes)return;
  completandoPendentes=true;
  try{
   for(const post of banco.posts){
@@ -1534,15 +1409,24 @@ function atualizarContagem(){
   `<span class="estrela-contagem" aria-hidden="true">★</span>`;
 }
 function atualizarSubTopo(){
- const el=$("#subTopo");if(!el||!AUTH.uid)return;
- const a=acesso();
- const sync=AUTH.sync==="syncing"?" · sincronizando…"
-  :AUTH.dirty?" · alterações neste aparelho":"";
- el.textContent=(a.tipo==="dono"?"conta do dono · grátis pra sempre"
-  :ehDono(AUTH.email)&&!AUTH.emailVerified?"confirme o e-mail · grátis pra sempre"
-  :a.tipo==="pago"?"plano ativo · "+a.dias+(a.dias===1?" dia":" dias")
-  :a.tipo==="teste"?"teste grátis · "+a.dias+(a.dias===1?" dia":" dias")
-  :"acesso pausado")+sync;
+ const el=$("#subTopo");if(!el)return;
+ if(!AUTH.uid){el.textContent="grátis · neste aparelho · login opcional";return}
+ el.textContent=(ehDonoVerificado()?"conta do dono · grátis":"grátis")+
+  (AUTH.sync==="syncing"?" · sincronizando…"
+   :AUTH.sync==="offline"?" · sem conexão, guardado aqui"
+   :AUTH.sync==="error"?" · sincronização pendente"
+   :AUTH.dirty?" · alterações neste aparelho"
+   :" · sincronizado");
+}
+function atualizarBotoesConta(){
+ const dentro=!!AUTH.uid;
+ $("#sairBtn").textContent=dentro?"Sair":"Entrar";
+ $("#contaBtn").textContent=dentro?"conta":"entrar";
+ const lista=$("#listaSairBtn");
+ lista.innerHTML=dentro?ICONES.sair:ICONES.usuario;
+ lista.title=dentro?"Sair da conta":"Entrar (opcional)";
+ lista.setAttribute("aria-label",lista.title);
+ atualizarSubTopo();
 }
 function abrirFolha(html){
  $("#folha").innerHTML=html;
@@ -1826,7 +1710,9 @@ function renderGrade(){
   };
  });
  $("#rodape").innerHTML='<span class="marca">salve isso</span>'+
-  '<span class="frase">Cola o link. Guarda na pasta. Acha depois.</span>';
+  '<span class="frase">Cola o link. Guarda na pasta. Acha depois.</span>'+
+  '<button type="button" id="rodapeApoie">Apoie o projeto</button>';
+ const ra=$("#rodapeApoie");if(ra)ra.onclick=abrirApoie;
 }
 async function acaoCard(acao,id,btn){
  const post=banco.posts.find(p=>p.id===id);
@@ -2163,7 +2049,6 @@ function abrirFolhaSalvar(linkInicial){
 $("#fabSalvar").onclick=()=>abrirFolhaSalvar("");
 $("#listaBuscaBtn").innerHTML=ICONES.lupa;
 $("#listaFiltroBtn").innerHTML=ICONES.filtro;
-$("#listaSairBtn").innerHTML=ICONES.sair;
 $("#listaBuscaBtn").onclick=()=>{
  abrirBusca();
  window.scrollTo({top:0,behavior:reduzMov?"auto":"smooth"});
@@ -2174,7 +2059,7 @@ $("#listaFiltroBtn").onclick=()=>{
  toast("Filtre por pasta ou rede nos chips");
 };
 $("#listaTemaBtn").onclick=()=>$("#temaBtn").click();
-$("#listaSairBtn").onclick=()=>sair();
+$("#listaSairBtn").onclick=()=>AUTH.uid?sair():mostrarEntrada();
 $("#navInicio").querySelector(".nav-icone").innerHTML=ICONES.casa;
 $("#navPastas").querySelector(".nav-icone").innerHTML=ICONES.marcador;
 $("#navConfig").querySelector(".nav-icone").innerHTML=ICONES.engrenagem;
@@ -2213,16 +2098,16 @@ $("#temaBtn").onclick=()=>{
 };
 if(ehApk)$("#baixarApk").hidden=true;
 else $("#baixarApk").innerHTML=ICONES.baixar+"<span>baixar app</span>";
-$("#contaBtn").onclick=abrirConta;
+$("#contaBtn").onclick=()=>AUTH.uid?abrirConta():mostrarEntrada();
+$("#apoieBtn").innerHTML=ICONES.coracao+"<span>Apoie o projeto</span>";
+$("#apoieBtn").onclick=abrirApoie;
 $("#configBtn").innerHTML=ICONES.engrenagem;
 $("#configBtn").onclick=abrirConfiguracoes;
 $("#subTopo").onclick=abrirConta;
-$("#sairBtn").onclick=()=>sair();
+$("#sairBtn").onclick=()=>AUTH.uid?sair():mostrarEntrada();
 function entrarNoApp(){
- if(!AUTH.uid)return mostrarEntrada();
- if(!acesso().ok)return mostrarPausado();
- $("#telaEntrada").hidden=true;$("#app").hidden=false;
- fecharPainelPastas();aplicarTema();atualizarSubTopo();
+ $("#app").hidden=false;
+ fecharPainelPastas();aplicarTema();atualizarBotoesConta();
  if(linkCompartilhadoPendente){
   const link=linkCompartilhadoPendente;
   linkCompartilhadoPendente="";
@@ -2238,7 +2123,7 @@ function entrarNoApp(){
 window.__spSharedText=function(texto){
  const url=extrairUrl(texto);
  if(!url)return;
- if(AUTH.uid&&acesso().ok&&!$("#app").hidden){
+ if(!$("#app").hidden){
   if(modoVisual==="lista"){abrirFolhaSalvar(url)}
   else{
    $("#linkInput").value=url;
@@ -2251,10 +2136,9 @@ window.__spSharedText=function(texto){
  }
 };
 
-/* ===== Entrada / pausado / comprar (padrao Levsz) ===== */
+/* ===== Entrada: login OPCIONAL (sem conta usa tudo neste aparelho) ===== */
 let vistaEntrada="entrar",entradaMsg="",entradaOk=false;
 function mostrarEntrada(){
- $("#app").hidden=true;const t=$("#telaEntrada");t.hidden=false;
  const abas=vistaEntrada==="recuperar"?"":`<div class="abas">
    <button class="aba ${vistaEntrada==="entrar"?"ativo":""}" data-aba="entrar">Entrar</button>
    <button class="aba ${vistaEntrada==="criar"?"ativo":""}" data-aba="criar">Criar conta</button></div>`;
@@ -2263,7 +2147,7 @@ function mostrarEntrada(){
    <label for="fNome">Seu nome</label><input id="fNome" type="text" autocomplete="name" maxlength="40" required>
    <label for="fEmail">E-mail</label><input id="fEmail" type="email" autocomplete="email" required>
    <label for="fSenha">Senha</label><input id="fSenha" type="password" autocomplete="new-password" minlength="6" required>
-   <div class="acoes"><button class="btn principal" type="submit">Começar 7 dias grátis</button></div></form>`;
+   <div class="acoes"><button class="btn principal" type="submit">Criar conta grátis</button></div></form>`;
  else if(vistaEntrada==="recuperar")form=`<form id="formRecuperar">
    <label for="fEmail">E-mail da conta</label><input id="fEmail" type="email" autocomplete="email" required>
    <div class="acoes"><button class="btn principal" type="submit">Enviar link de recuperação</button></div></form>
@@ -2273,24 +2157,21 @@ function mostrarEntrada(){
    <label for="fSenha">Senha</label><input id="fSenha" type="password" autocomplete="current-password" required>
    <div class="acoes"><button class="btn principal" type="submit">Entrar</button></div></form>
    <button class="link-btn" data-aba="recuperar">esqueci minha senha</button>`;
- t.innerHTML=`<div class="entrada-cartao">
+ abrirFolha(`<div class="entrada-cartao">
    <img class="icone" src="${ICONE}" alt="">
    <div style="margin-top:10px"><span class="selo">salve isso · links em pastas</span></div>
    <h1>salve isso</h1>
    <div class="sub-entrada">guarde seus posts em pastas</div>
-   <div><span class="preco">7 dias grátis · depois R$ 5/mês</span></div>
-   <div class="acoes" style="margin-top:14px">
-     <button type="button" class="btn amarelo" id="comprarEntradaBtn">Comprar agora</button>
-   </div>
+   <div><span class="preco">grátis · login opcional</span></div>
    ${abas}${form}
    <div class="${entradaOk?"ok-msg":"erro"}" id="erroEntrada" role="alert">${esc(entradaMsg)}</div>
-   <p class="nota-conta">Sua conta funciona no site e no app, com os mesmos posts e pastas.
-   Conta nova começa com 7 dias grátis; depois, R$ 5/mês via Pix.
-   O teste grátis é um por aparelho: para evitar testes repetidos, guardamos
-   só um código embaralhado (hash) deste aparelho, sem rastreio.</p></div>`;
+   <div class="acoes"><button type="button" class="btn" id="semContaBtn">Continuar sem conta</button></div>
+   <p class="nota-conta">Sem conta, tudo funciona neste aparelho. Com conta,
+   os posts e pastas sincronizam entre site e app. Ao entrar, o que já
+   guardou neste aparelho se junta com o da conta — nada é apagado.</p></div>`);
  entradaMsg="";entradaOk=false;
- t.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>{vistaEntrada=b.dataset.aba;mostrarEntrada()});
- $("#comprarEntradaBtn").onclick=abrirComprarEntrada;
+ $("#folha").querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>{vistaEntrada=b.dataset.aba;mostrarEntrada()});
+ $("#semContaBtn").onclick=fecharFolha;
  const fc=$("#formConta");if(fc)fc.onsubmit=enviarConta;
  const fr=$("#formRecuperar");if(fr)fr.onsubmit=enviarRecuperar;
 }
@@ -2321,7 +2202,9 @@ async function enviarConta(e){
     {email,password:senha,returnSecureToken:true});
    guardarSessao(d,email);
   }
+  fecharFolha();
   await carregarConta();
+  toast(AUTH.uid?"Conta ligada — posts sincronizando":"Posts guardados neste aparelho");
  }catch(err){
   ocupado(form,false);
   erroEntrada(err.offline?"Sem conexão. Confira a internet e tente de novo."
@@ -2343,17 +2226,23 @@ async function enviarRecuperar(e){
  }
 }
 async function sair(){
- if(AUTH.dirty&&!await confirmarNaFolha("Sair mesmo assim?",
-  "Há alterações ainda não sincronizadas neste aparelho. Sair agora pode perdê-las.","Sair"))return;
+ if(!AUTH.uid)return mostrarEntrada();
+ const ok=await confirmarNaFolha("Sair da conta?",
+  "Seus posts continuam guardados neste aparelho, sem sincronizar. Ao entrar de novo, eles se juntam com os da conta, sem apagar nada.",
+  "Sair");
+ if(!ok)return;
  const uidAtual=AUTH.uid;
  lsSet("sp-session",null);
- if(uidAtual)lsSet("sp-cache-"+uidAtual,null);
+ lsSet("sp-cache-"+uidAtual,null);
  AUTH={uid:null,email:"",nome:"",emailVerified:false,idToken:null,refreshToken:null,
-  tokenExp:0,trialUntil:null,paidUntil:null,disabled:false,subExists:false,planKnown:false,
-  trialBlocked:false,sync:"idle",dirty:false,syncTimer:null,adminSubs:null,adminBusy:false,temSenha:true};
- banco={nome:"",posts:[],folders:[],donoImportado:false};
- aparelhoPromise=null;filtroAtual={tipo:"todos"};termoBusca="";
- fecharPainelPastas();fecharFolha();vistaEntrada="entrar";mostrarEntrada();
+  tokenExp:0,sync:"idle",dirty:false,syncTimer:null,temSenha:true};
+ localTocado=true;localOrigemUid=uidAtual;
+ /* Se havia posts de outra conta preservados, nao sobrescreve: os desta
+    conta continuam na nuvem e voltam ao entrar. */
+ if(!localPreservado)saveCache();
+ filtroAtual={tipo:"todos"};termoBusca="";
+ fecharFolha();entrarNoApp();
+ toast("Você saiu — posts guardados neste aparelho");
 }
 async function reenviarConfirmacao(){
  try{
@@ -2373,7 +2262,26 @@ async function jaConfirmei(){
 }
 function blocoPix(){
  return`<div class="pix-caixa"><div class="qr-pix">${QR_PIX_SVG}</div>
-  Pix de R$ 5<br>${PIX_CHAVE}</div>`;
+  Pix de valor livre<br>${PIX_CHAVE}</div>`;
+}
+function abrirApoie(){
+ abrirFolha(`<div style="text-align:center">
+  <span class="selo">salve isso · links em pastas</span>
+  <h2 style="margin-top:12px">Apoie o projeto</h2>
+  <p class="nota-conta" style="text-align:center">O salve isso é grátis.
+  Se ele te ajuda, você pode apoiar com um Pix de qualquer valor, direto
+  para o Jean. Sem obrigação nenhuma.</p>
+  ${blocoPix()}
+  <div class="acoes">
+    <button class="btn amarelo" id="apoieCopiarPix">Copiar chave Pix</button>
+    <button class="btn" id="apoieCopiarCodigoPix">Copiar código Pix (copia e cola)</button>
+    <button class="btn" id="apoieVoltar">Voltar aos posts</button>
+  </div>
+  <div class="erro" id="apoieMsg" role="alert"></div></div>`);
+ const msg=(m,ok)=>{const el=$("#apoieMsg");
+  if(el){el.className=ok?"ok-msg":"erro";el.textContent=m}};
+ ligarBotoesPix("apoie",msg);
+ $("#apoieVoltar").onclick=fecharFolha;
 }
 function ligarBotoesPix(prefixo,msg){
  const copiar=async(texto,btn,feito,fallback)=>{
@@ -2384,144 +2292,25 @@ function ligarBotoesPix(prefixo,msg){
  $("#"+prefixo+"CopiarCodigoPix").onclick=e=>
   copiar(PIX_CODIGO,e.target,"Código Pix copiado","Não consegui copiar. Use a chave Pix mostrada acima.");
 }
-function mostrarPausado(){
- $("#app").hidden=true;const t=$("#telaEntrada");t.hidden=false;
- const nome=banco.nome||AUTH.nome||"Você";
- const donoSemConfirmar=ehDono(AUTH.email)&&!AUTH.emailVerified;
- t.innerHTML=`<div class="entrada-cartao">
-   <img class="icone" src="${ICONE}" alt="">
-   <div style="margin-top:10px"><span class="selo">salve isso · links em pastas</span></div>
-   <h1>Acesso pausado</h1>
-   <p style="font-weight:600;color:var(--tinta2);line-height:1.55">
-     ${acesso().tipo==="aparelho"
-       ?"O teste grátis já foi usado neste aparelho. Para continuar, é R$ 5/mês."
-       :esc(nome)+", "+(AUTH.disabled?"seu acesso foi desativado":"seu tempo de uso terminou")+
-        ". Seus posts continuam guardados — é só ativar para voltar a usar."}</p>
-   ${donoSemConfirmar?`<p class="ok-msg">Conta do dono: confirme o e-mail para liberar o acesso grátis para sempre e o painel admin.</p>
-   <div class="acoes">
-     <button class="btn principal" id="jaConfirmeiBtn">Já confirmei o e-mail</button>
-     <button class="btn" id="reenviarBtn">Reenviar e-mail de confirmação</button>
-   </div>`:""}
-   ${(()=>{const l=lsGet("sp-local");return l&&l.tocado&&(l.posts||[]).length
-     ?'<p class="ok-msg">Os posts guardados neste aparelho continuam aqui, sem apagar nada, e juntam-se à sua conta quando o acesso estiver ativo.</p>':""})()}
-   <div><span class="preco">R$ 5/mês</span></div>
-   ${blocoPix()}
-   <p class="codigo-conta">Conta: ${esc(AUTH.email)}<br>Código da conta: ${esc(AUTH.uid||"")}</p>
-   <div class="acoes">
-     <button class="btn amarelo" id="pausadoCopiarPix">Copiar chave Pix</button>
-     <button class="btn" id="pausadoCopiarCodigoPix">Copiar código Pix (copia e cola)</button>
-     <button class="btn principal" id="jaPaguei">Já paguei — avisar no WhatsApp</button>
-     <button class="btn" id="conferirAtivacao">Conferir ativação</button>
-   </div>
-   <div class="erro" id="erroEntrada" role="alert"></div>
-   <button class="link-btn" id="sairPausado">sair da conta</button>
-   <p class="nota-conta">Depois de pagar, avise no WhatsApp com o comprovante.
-   A ativação é feita na sua conta e vale por 30 dias.</p></div>`;
- ligarBotoesPix("pausado",m=>erroEntrada(m));
- $("#jaPaguei").onclick=()=>{
-  const msg="Olá, Jean! Paguei R$ 5 do salve isso. "+
-   "Meu nome é "+nome+", meu e-mail de cadastro é "+AUTH.email+
-   " e o código da minha conta é "+AUTH.uid+". Pode ativar meu acesso?";
-  window.location.href="https://wa.me/5571996180446?text="+encodeURIComponent(msg);
- };
- $("#conferirAtivacao").onclick=async e=>{
-  e.target.disabled=true;erroEntrada("Conferindo…",true);
-  try{
-   const ok=await conferirAssinatura();
-   if(ok){await carregarConta()}
-   else erroEntrada("Ainda não aparece ativado. Se já pagou, avise no WhatsApp e confira de novo em instantes.");
-  }catch(err){erroEntrada(err.offline?"Sem conexão agora. Tente de novo quando a internet voltar."
-   :(err.message||"Algo deu errado."))}
-  e.target.disabled=false;
- };
- const jc=$("#jaConfirmeiBtn");if(jc)jc.onclick=jaConfirmei;
- const re=$("#reenviarBtn");if(re)re.onclick=reenviarConfirmacao;
- $("#sairPausado").onclick=sair;
-}
-function abrirComprarEntrada(){
- abrirFolha(`<div style="text-align:center">
-  <span class="selo">salve isso · links em pastas</span>
-  <h2 style="margin-top:12px">Comprar agora</h2>
-  <div><span class="preco">7 dias grátis · depois R$ 5/mês</span></div>
-  <p class="nota-conta">Os 7 dias grátis continuam valendo: os 30 dias pagos somam depois do teste.
-  Crie a conta com o mesmo e-mail informado no WhatsApp para a ativação cair na conta certa.</p>
-  ${blocoPix()}
-  <div class="acoes">
-    <button class="btn amarelo" id="entradaCopiarPix">Copiar chave Pix</button>
-    <button class="btn" id="entradaCopiarCodigoPix">Copiar código Pix (copia e cola)</button>
-    <button class="btn principal" id="entradaJaPaguei">Já paguei — avisar no WhatsApp</button>
-    <button class="btn" id="entradaVoltar">Voltar para entrar</button>
-  </div>
-  <div class="erro" id="entradaComprarMsg" role="alert"></div>
-  <p class="nota-conta">Depois de pagar, avise no WhatsApp com o comprovante, seu nome e o
-  e-mail da conta que você criou ou vai criar. Fechar esta tela sem pagar não muda nada.</p></div>`);
- const msg=m=>{const el=$("#entradaComprarMsg");if(el)el.textContent=m};
- ligarBotoesPix("entrada",msg);
- $("#entradaJaPaguei").onclick=()=>{
-  const texto="Olá, Jean! Paguei R$ 5 do salve isso antes de criar a conta. "+
-   "Meu nome é ____ e o e-mail da conta que criei ou vou criar é ____. "+
-   "Pode ativar somando os 30 dias depois dos 7 dias grátis?";
-  window.location.href="https://wa.me/5571996180446?text="+encodeURIComponent(texto);
- };
- $("#entradaVoltar").onclick=fecharFolha;
-}
-function abrirComprarAgora(){
- if(ehDonoVerificado())return;
- const a=acesso();
- if(!a.ok)return mostrarPausado();
- const nome=banco.nome||AUTH.nome||"Você";
- const renovar=a.tipo==="pago"||!!a.pagoAte;
- const intro=a.tipo==="teste"&&!a.pagoAte
-  ?"Você ainda está nos 7 dias grátis. Se pagar agora, não perde nenhum dia: os 30 dias pagos só começam a contar depois que o teste terminar."
-  :a.tipo==="teste"
-  ?"Seu teste grátis continua normalmente e você já tem acesso garantido até "+fmtData(a.pagoAte)+". Renovar soma mais 30 dias depois dessa data, sem encurtar nada."
-  :"Renovar soma 30 dias ao fim do seu plano atual, garantido até "+fmtData(a.pagoAte)+", sem encurtar nenhum dia já pago.";
- abrirFolha(`<div style="text-align:center">
-  <span class="selo">salve isso · links em pastas</span>
-  <h2 style="margin-top:12px">${renovar?"Renovar agora":"Comprar agora"}</h2>
-  <div><span class="preco">R$ 5/mês</span></div>
-  <p class="nota-conta">${intro}</p>
-  ${blocoPix()}
-  <p class="codigo-conta">Conta: ${esc(AUTH.email)}<br>Código da conta: ${esc(AUTH.uid||"")}</p>
-  <div class="acoes">
-    <button class="btn amarelo" id="comprarCopiarPix">Copiar chave Pix</button>
-    <button class="btn" id="comprarCopiarCodigoPix">Copiar código Pix (copia e cola)</button>
-    <button class="btn principal" id="comprarJaPaguei">Já paguei — avisar no WhatsApp</button>
-    <button class="btn" id="comprarConferir">Conferir ativação</button>
-    <button class="btn" id="comprarVoltar">Voltar aos posts</button>
-  </div>
-  <div class="erro" id="comprarMsg" role="alert"></div>
-  <p class="nota-conta">Depois de pagar, avise no WhatsApp com o comprovante.
-  A ativação soma 30 dias sem cortar o teste nem dias já pagos.</p></div>`);
- const msg=(m,ok)=>{const el=$("#comprarMsg");
-  if(el){el.className=ok?"ok-msg":"erro";el.textContent=m}};
- ligarBotoesPix("comprar",msg);
- $("#comprarJaPaguei").onclick=()=>{
-  const texto="Olá, Jean! Paguei R$ 5 do salve isso"+
-   (a.tipo==="teste"&&!a.pagoAte?" durante o teste grátis":" para renovar")+
-   ". Meu nome é "+nome+", meu e-mail de cadastro é "+AUTH.email+
-   " e o código da minha conta é "+AUTH.uid+
-   ". Pode ativar somando os 30 dias sem cortar meu tempo atual?";
-  window.location.href="https://wa.me/5571996180446?text="+encodeURIComponent(texto);
- };
- $("#comprarConferir").onclick=async e=>{
-  e.target.disabled=true;msg("Conferindo…",true);
-  try{
-   const ok=await conferirAssinatura();atualizarSubTopo();
-   const atual=acesso();
-   if(ok&&atual.pagoAte)msg("Ativação conferida: acesso garantido até "+fmtData(atual.pagoAte)+".",true);
-   else if(ok)msg("Ainda não aparece ativado. Seu acesso atual continua normal; se já pagou, avise no WhatsApp e confira de novo em instantes.");
-   else{fecharFolha();mostrarPausado()}
-  }catch(err){msg(err.offline?"Sem conexão agora. Tente de novo quando a internet voltar."
-   :(err.message||"Algo deu errado."))}
-  e.target.disabled=false;
- };
- $("#comprarVoltar").onclick=fecharFolha;
-}
 /* ===== Configuracoes: mudar a senha da conta =====
    Reautentica com a senha atual e troca via accounts:update.
    As senhas nunca sao guardadas nem registradas. */
 async function abrirConfiguracoes(){
+ if(!AUTH.uid){
+  abrirFolha(`<h2>Configurações</h2>
+   <p class="nota-conta" style="margin-top:0">Você está usando sem conta:
+   tudo fica guardado neste aparelho, grátis. Entrar é opcional e só serve
+   para sincronizar posts e pastas entre site e app.</p>
+   <div class="acoes">
+    <button class="btn principal" id="configEntrar">Entrar ou criar conta</button>
+    <button class="btn amarelo" id="configApoie">Apoie o projeto</button>
+    <button class="btn" id="configVoltar">Voltar aos posts</button>
+   </div>`);
+  $("#configEntrar").onclick=mostrarEntrada;
+  $("#configApoie").onclick=abrirApoie;
+  $("#configVoltar").onclick=fecharFolha;
+  return;
+ }
  abrirFolha(`<h2>Configurações</h2>
   <p class="codigo-conta">${esc(AUTH.email)}</p>
   <p class="nota-conta">Conferindo sua conta…</p>`);
@@ -2552,7 +2341,7 @@ async function abrirConfiguracoes(){
   </form>
   <div class="erro" id="configMsg" role="alert"></div>
   <p class="nota-conta">A nova senha vale na hora, no site e no app.
-  Seus posts, pastas e plano continuam iguais.</p>`);
+  Seus posts e pastas continuam iguais.</p>`);
  $("#configVoltar").onclick=fecharFolha;
  $("#formSenha").onsubmit=enviarTrocaSenha;
 }
@@ -2587,32 +2376,28 @@ async function enviarTrocaSenha(e){
    :(err.message||"Não deu para mudar a senha. Tente de novo.");
  }
 }
-/* ===== Conta / admin ===== */
+/* ===== Conta ===== */
 function abrirConta(){
- const a=acesso();
- const rotulo=a.tipo==="dono"?"Conta do dono · grátis pra sempre"
-  :ehDono(AUTH.email)&&!AUTH.emailVerified?"Conta do dono · confirme o e-mail para liberar grátis pra sempre"
-  :a.tipo==="pago"?"Plano ativo · faltam "+a.dias+(a.dias===1?" dia":" dias")
-  :"Teste grátis · faltam "+a.dias+(a.dias===1?" dia":" dias")+
-    (a.pagoAte?" · pago até "+fmtData(a.pagoAte):"");
+ if(!AUTH.uid)return mostrarEntrada();
  abrirFolha(`<h2>Conta</h2>
-  <p class="codigo-conta">${esc(banco.nome||AUTH.nome||"")}<br>${esc(AUTH.email)}<br>
-  Código da conta: ${esc(AUTH.uid||"")}</p>
-  <p><span class="preco">${esc(rotulo)}</span></p>
+  <p class="codigo-conta">${esc(banco.nome||AUTH.nome||"")}<br>${esc(AUTH.email)}</p>
+  <p><span class="preco">${ehDonoVerificado()?"Conta do dono · grátis":"Grátis · sincronizando"}</span></p>
   <div class="acoes">
-   ${a.tipo!=="dono"?`<button class="btn amarelo" id="contaComprar">${a.tipo==="teste"&&!a.pagoAte?"Comprar agora":"Renovar agora"}</button>`:""}
    <button class="btn" id="contaSync">${AUTH.dirty?"Sincronizar agora":"Conferir sincronização"}</button>
    ${!AUTH.emailVerified?'<button class="btn" id="contaConfirmar">Confirmar e-mail</button>':""}
-   ${ehDonoVerificado()?'<button class="btn menta" id="contaAdmin">Painel admin</button>':""}
+   <button class="btn amarelo" id="contaApoie">Apoie o projeto</button>
    <button class="btn" id="contaSair">Sair da conta</button>
   </div>
+  <p class="nota-conta">O login é opcional: sem conta, tudo fica neste
+  aparelho; com conta, sincroniza. Ao entrar, os posts deste aparelho se
+  juntam com os da conta sem apagar nada — por isso, um post excluído
+  noutro aparelho pode voltar se ainda estava guardado aqui.</p>
   <p class="nota-conta">Pré-visualização: a capa e o título vêm do post público.
   No app, a busca é feita direto do seu aparelho. No site, para Instagram,
   TikTok e sites comuns usamos serviços públicos de prévia (Microlink e
   OpenUnfurl), que recebem o link salvo e o seu IP — com limite de cerca de
   5 prévias por dia nesses serviços. Post privado ou que exige login fica
   como cartão editável, sem capa automática.</p>`);
- const comprar=$("#contaComprar");if(comprar)comprar.onclick=abrirComprarAgora;
  $("#contaSync").onclick=async()=>{
   fecharFolha();
   if(AUTH.dirty)await processarSync();
@@ -2625,77 +2410,8 @@ function abrirConta(){
    "Já abriu o link de confirmação que chegou no seu e-mail?","Já abri, conferir")
    .then(ok=>{if(ok)jaConfirmei();else reenviarConfirmacao()});
  };
- const adm=$("#contaAdmin");if(adm)adm.onclick=abrirAdmin;
+ $("#contaApoie").onclick=abrirApoie;
  $("#contaSair").onclick=sair;
-}
-async function adminDefinir(uidAlvo,emailAlvo,acao){
- let atual=null;
- try{atual=await getDoc("/subscriptions/"+encodeURIComponent(uidAlvo))}catch(e){}
- if(acao==="desativar"){
-  await patchDoc("/subscriptions/"+encodeURIComponent(uidAlvo),{
-   email:emailAlvo||(atual&&atual.email)||"",paidUntil:new Date(),
-   disabled:true,updatedAt:new Date(),note:"desativado pelo admin"});
-  return null;
- }
- /* Stacking: base = max(agora, trialUntil, paidUntil) + 30 dias. */
- const ate=new Date(ativacaoAte(atual,Date.now()));
- await patchDoc("/subscriptions/"+encodeURIComponent(uidAlvo),{
-  email:emailAlvo||(atual&&atual.email)||"",paidUntil:ate,
-  disabled:false,updatedAt:new Date(),note:"ativado pelo admin"});
- return ate;
-}
-function estadoSubAdmin(sub){
- const agora=Date.now();
- if(sub.disabled)return"desativada";
- if(sub.paidUntil&&sub.paidUntil>agora)return"paga até "+fmtData(sub.paidUntil);
- if(sub.trialUntil&&sub.trialUntil>agora)return"teste até "+fmtData(sub.trialUntil);
- if(sub.trialBlocked)return"pausada (teste já usado no aparelho)";
- return"vencida";
-}
-async function abrirAdmin(){
- abrirFolha(`<h2>Painel admin</h2>
-  <p class="nota-conta" style="margin-top:0">Ative quem pagou o Pix. Renovar soma
-  30 dias depois do fim do teste ou do plano atual, sem cortar nada.
-  Você não vê os posts de nenhum cliente.</p>
-  <div class="erro" id="adminMsg" role="alert"></div>
-  <div id="adminLista"><p>Carregando…</p></div>
-  <div class="acoes"><button class="btn" id="adminFechar">Fechar</button></div>`);
- $("#adminFechar").onclick=fecharFolha;
- const msg=(m,ok)=>{const el=$("#adminMsg");
-  if(el){el.className=ok?"ok-msg":"erro";el.textContent=m}};
- try{
-  AUTH.adminSubs=await listDocs("/subscriptions");
-  AUTH.adminSubs.sort((x,y)=>Math.max(y.paidUntil||0,y.trialUntil||0)-Math.max(x.paidUntil||0,x.trialUntil||0));
-  const lista=$("#adminLista");if(!lista)return;
-  lista.innerHTML=AUTH.adminSubs.length?AUTH.adminSubs.map(sub=>`
-   <div class="admin-item"><b>${esc(sub.email||"(sem e-mail)")}</b>
-    <small>código: ${esc(sub._docId||"")}<br>${esc(estadoSubAdmin(sub))}</small>
-    <div class="admin-acoes">
-     <button data-admin-ativar="${esc(sub._docId||"")}" data-email="${esc(sub.email||"")}">Ativar / renovar +30 dias</button>
-     <button class="desativar" data-admin-desativar="${esc(sub._docId||"")}" data-email="${esc(sub.email||"")}">Desativar</button>
-    </div></div>`).join("")
-   :"<p>Nenhuma assinatura ainda.</p>";
-  lista.querySelectorAll("[data-admin-ativar]").forEach(b=>b.onclick=async()=>{
-   b.disabled=true;
-   try{
-    const ate=await adminDefinir(b.dataset.adminAtivar,b.dataset.email,"ativar");
-    msg("Ativado até "+fmtData(ate.getTime())+" para "+(b.dataset.email||b.dataset.adminAtivar),true);
-    abrirAdmin();
-   }catch(e){msg(e.message||"Não deu para ativar.");b.disabled=false}
-  });
-  lista.querySelectorAll("[data-admin-desativar]").forEach(b=>b.onclick=async()=>{
-   if(!await confirmarNaFolha("Desativar acesso?",
-    "Desativar o acesso de "+(b.dataset.email||"esta conta")+"? Os posts ficam guardados.","Desativar"))return;
-   b.disabled=true;
-   try{
-    await adminDefinir(b.dataset.adminDesativar,b.dataset.email,"desativar");
-    msg("Desativado: "+(b.dataset.email||b.dataset.adminDesativar),true);
-    abrirAdmin();
-   }catch(e){msg(e.message||"Não deu para desativar.");b.disabled=false}
-  });
- }catch(e){
-  msg(e.message||"Não deu para carregar as assinaturas.");
- }
 }
 /* ===== voltar do Android (ponte nativa chama __spVoltar) =====
    Fecha primeiro o que esta aberto (folha/modal, painel de pastas,
@@ -2706,9 +2422,6 @@ window.__spVoltar=function(){
  if(painelPastasModo){fecharPainelPastas();renderDeck();return true}
  if($("#busca").classList.contains("aberta")){
   termoBusca="";$("#buscaInput").value="";renderGrade();fecharBusca();return true;
- }
- if(!$("#telaEntrada").hidden&&vistaEntrada==="recuperar"){
-  vistaEntrada="entrar";mostrarEntrada();return true;
  }
  return false;
 };
@@ -2738,7 +2451,7 @@ function mostrarAvisoIosSePreciso(){
  aviso.innerHTML=`<div><b>Instalar o salve isso no iPhone</b>
   Toque em <b style="display:inline">Compartilhar</b> no Safari e depois em
   <b style="display:inline">Adicionar à Tela de Início</b>. Ele abre como app,
-  com a mesma conta.</div>
+  grátis e sem precisar de conta.</div>
   <button class="fechar" aria-label="Fechar aviso">×</button>`;
  aviso.querySelector(".fechar").onclick=()=>{
   try{localStorage.setItem("sp-ios-instalar-dispensado","1")}catch(e){}
