@@ -1,6 +1,7 @@
 name: Descompactar site
 on:
   push:
+    branches: [main]
     paths: ["site.zip"]
   workflow_dispatch:
 permissions:
