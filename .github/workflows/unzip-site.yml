@@ -1,0 +1,23 @@
+name: Publicar site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          unzip -o site.zip
+          rm -f site.zip .github/workflows/unzip-site.yml
+          if [ "$GITHUB_REPOSITORY" = "gracilianojean/utilie" ]; then mkdir -p /tmp/apk-publicar; mv -f *.apk /tmp/apk-publicar/; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publicar nova versao do site e APK" || echo "sem alteracoes"
+          git push
+          if [ -d /tmp/apk-publicar ]; then gh release create v6.78 /tmp/apk-publicar/*.apk --title "Utilie 6.78" --notes "APK do Utilie 6.78" --target main || gh release upload v6.78 /tmp/apk-publicar/*.apk --clobber; fi
