@@ -18,4 +18,4 @@ título automáticos quando a rede libera — site e app Android.
   recebem o link salvo e o seu IP, com limite de cerca de 5 prévias por dia
   nesses serviços. Post privado fica como cartão editável.
 - Download do app Android (APK) no topo do site, grátis.
-- Versão 2.3: ícone novo e animação de abertura no site e no app.
+- Versão 2.4: ícone menor, com respiro, no site e no app.
